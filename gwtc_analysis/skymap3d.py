@@ -147,9 +147,6 @@ def fetch_fits(event: str, label: str | None, *, pe_file_name: str = "", catalog
                 shutil.copyfileobj(src, f)
             part.replace(out)
     _log(log_cb, f"ℹ️ [INFO] 3D sky map of {event} ({key}, {member_waveform(member)}): {out}")
-    from .report import record_skymaps
-
-    record_skymaps(key, "Zenodo")
     return out
 
 

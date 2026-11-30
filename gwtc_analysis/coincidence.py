@@ -473,9 +473,6 @@ def _iter_catalog_maps(catalogs: list[str], skymap_label: str, zenodo_versions: 
                     continue
                 p = tmp / Path(member).name
                 p.write_bytes(f.read())
-                from .report import record_skymaps
-
-                record_skymaps(catalog, "Zenodo")
                 try:
                     yield ev, catalog, p
                 finally:
