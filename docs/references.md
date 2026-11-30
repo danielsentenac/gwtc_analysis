@@ -324,6 +324,20 @@ was checked against the arXiv API.
 **[81]** M. Isi, W. M. Farr, M. Giesler, M. A. Scheel and S. A. Teukolsky, *Testing the black-hole area law with GW150914*. [arXiv:2012.04486](https://arxiv.org/abs/2012.04486)
 {: #ref-81 }
 
+## Echoes
+
+**[141]** J. Abedi, H. Dykaar and N. Afshordi, *Echoes from the Abyss: Tentative evidence for Planck-scale structure at black hole horizons*. Phys. Rev. D 96, 082004 (2017). [arXiv:1612.00266](https://arxiv.org/abs/1612.00266)
+{: #ref-141 }
+
+**[142]** G. Ashton et al., *Comments on: "Echoes from the abyss: Evidence for Planck-scale structure at black hole horizons"*. [arXiv:1612.05625](https://arxiv.org/abs/1612.05625)
+{: #ref-142 }
+
+**[143]** LVK, *Tests of general relativity with binary black holes from the second LIGO-Virgo Gravitational-Wave Transient Catalog*. Phys. Rev. D 103, 122002 (2021). Section on echoes: a template-based search on 31 events. [arXiv:2010.14529](https://arxiv.org/abs/2010.14529)
+{: #ref-143 }
+
+**[144]** LVK, *GWTC-5.0: Tests of General Relativity*. [LIGO-P2500781](https://dcc.ligo.org/LIGO-P2500781/public); data release [LIGO-P2600410](https://dcc.ligo.org/LIGO-P2600410/public) (the residual test: `RES.tar.gz`).
+{: #ref-144 }
+
 ## Rate evolution and stochastic background
 
 **[83]** E. S. Phinney, *A Practical Theorem on Gravitational Wave Backgrounds*. [arXiv:astro-ph/0108028](https://arxiv.org/abs/astro-ph/0108028)

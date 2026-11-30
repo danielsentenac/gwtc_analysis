@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+### New mode: `echoes`
+
+Echoes after the ringdown of a binary black hole, with the template of Abedi, Dykaar and Afshordi
+(arXiv:1612.00266): copies of the end of the fitted signal, of alternating sign and damped, every Δt after the
+merger, Δt being the delay of a reflecting structure one Planck length outside the horizon, computed from the
+remnant mass and spin of the PE samples (the paper's three delays reproduced to 0.3%). Stages as scalar_cloud:
+`prepare` (PE settings and remnant, GWOSC strain of the event and of off-source segments), `fit` (best fit without
+echoes, then the echo template added: deviance 𝒟 = 2 Δln L, the squared matched-filter SNR of the best template on
+the residual), `background` (the same procedure on the fit injected into the off-source segments: p-value),
+`combine` (several events: the sum of their 𝒟 against sums of their backgrounds, and Fisher's combination) and
+`report`. First event: GW250114 (𝒟 = 13.83 against a background median of 12.6 over 100 off-source segments, p = 0.34: no
+evidence for echoes); with GW150914 (𝒟 = 14.00, p = 0.80; background run on HTCondor at Caltech) the combination gives
+p = 0.68. The report gives the LVK residual test of each event next to its echo
+result (GWTC-5.0 tests of GR, LIGO-P2600410: GW250114 p = 0.22, fitting factor ≥ 0.9955). Local only (`--jobs`), about 2 CPU-minutes per segment. Not in
+the Galaxy wrapper yet. Docs: the mode page, a physics page (*Echoes and the horizon of black holes*: why a horizon is
+silent, the cavity, the delay, the searches so far), glossary entries.
+
 ### Changes
 
 - Reports: new table **Sky maps of this run**, the number of sky maps of each release read from each source (Zenodo,

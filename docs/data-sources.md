@@ -165,6 +165,8 @@ mirror holds it, else from its public source. The modes that read these files al
 | Search-sensitivity injections, `real` mixtures (`gwtc4` ~400 MB, `gwtc5` ~890 MB) | `rates` | Zenodo [16740128](https://zenodo.org/records/16740128), [19500052](https://zenodo.org/records/19500052) |
 | Search-sensitivity injections, `semi` mixtures (~620 MB, ~1.1 GB) | `hubble_constant` (all methods), `spin_population` | the same records |
 | GW250114 data release, and `posterior_samples_NRSur7dq4.h5` (`--with-imr`) | `area_law` | Zenodo [16877102](https://zenodo.org/records/16877102) |
+| `posterior_samples_PhenomXPHM.h5` of GW250114 (27 MB) | `echoes` | the same record |
+| Residual test of the GWTC-5.0 tests of general relativity, `RES.tar.gz` (89 kB) | `echoes` (report) | LIGO DCC [P2600410](https://dcc.ligo.org/LIGO-P2600410/public) |
 | LVK continuous-wave upper limits (known pulsars, narrowband, all-sky O4a, O3 boson clouds), and the arXiv source of 2501.01495 | `continuous_waves` | LIGO DCC G2402400, P2500416, P2100343; arXiv |
 | PSD and skymap supplements of GW230529, GW190425, GW200105 | `parameters_estimation` | Zenodo [10845779](https://zenodo.org/records/10845779); DCC P2000026, P2100143 |
 | GWTC-1 samples, PSDs, skymap and calibration envelopes of GW170817 | `build_unofficial_pe` (and `parameters_estimation`, `counterpart`, `hubble_constant --method bright`, `neutron_star_eos` through it) | LIGO DCC P1800370, P1900011, P1800381, P1900040 |

@@ -184,13 +184,18 @@ precession signal-to-noise ratios differ by a factor of three to four between mo
 - **Eccentricity** models (TEOBResumS-Dalí, SEOBNRv5EHM) would test dynamical formation directly.
 - **Tests of general relativity** add free deviations to the coefficients of the models, or fit the ringdown tones
   alone; the area-theorem test of GW250114 uses NRSur7dq4 ([area_law](../modes/area-law.md)).
+- **Echoes.** A remnant with a reflecting surface instead of a horizon would repeat the end of its signal at
+  intervals fixed by its mass and spin ([Echoes and the horizon of black holes](echoes.md)). The template of Abedi,
+  Dykaar and Afshordi [\[141\]](../references.md#ref-141) is not a new waveform model but an addition to the fitted
+  one: copies of its merger and ringdown, damped and of alternating sign. The [echoes](../modes/echoes.md) mode adds
+  it to an IMRPhenomXPHM fit of the strain.
 - **Lensing** is not part of the waveform model: magnification, time delay and phase shift are applied to the
   signal afterwards.
 
 ## The waveform models in gwtc_analysis
 
-`gwtc_analysis` reads the posterior samples of the public releases; it re-runs parameter estimation only in
-[scalar_cloud](../modes/scalar-cloud.md), which fits the strain of one event itself. The waveform behind each
+`gwtc_analysis` reads the posterior samples of the public releases; it fits the strain itself only in
+[scalar_cloud](../modes/scalar-cloud.md) and [echoes](../modes/echoes.md). The waveform behind each
 result is the label it reads:
 
 | Mode | Label read (default) | Choose another |
@@ -203,6 +208,7 @@ result is the label it reads:
 | [area_law](../modes/area-law.md) | the LVK release: NRSur7dq4 on data truncated before the peak for the initial areas, ringdown quasinormal-mode fits for the remnant | — |
 | [lens_pairs](../modes/lens-pairs.md) | IMRPhenomXPHM, as hubble_constant | — |
 | [scalar_cloud](../modes/scalar-cloud.md) | its own fits of the strain, IMRPhenomXPHM against IMRPhenomXPHM_Scalar, set up from the `C01:IMRPhenomXPHM` PE analysis | `--pe-label` |
+| [echoes](../modes/echoes.md) | its own fit of the strain with IMRPhenomXPHM, set up from the IMRPhenomXPHM PE analysis of the event (IMRPhenomXPHM-SpinTaylor for GW250114), plus the echo template built on that fit | `--pe-label` (settings, noise spectra, remnant and starting point; the fit stays IMRPhenomXPHM) |
 
 Using a single model per event, rather than a mixture, avoids combining samples drawn with different priors (for
 instance on the luminosity distance), which the reweighting of the population analyses would otherwise have to

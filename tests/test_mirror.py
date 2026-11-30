@@ -57,7 +57,7 @@ def test_zenodo_repo_never_asks_the_mirror(tmp_path, monkeypatch, clean):
 
 def test_every_downloading_mode_has_data_repo():
     modes = build_parser()._mode_parsers
-    for m in ("rates", "hubble_constant", "counterpart", "continuous_waves", "area_law", "scalar_cloud",
+    for m in ("rates", "hubble_constant", "counterpart", "continuous_waves", "area_law", "scalar_cloud", "echoes",
               "neutron_star_eos", "build_unofficial_pe", "spin_population", "lens_pairs", "parameters_estimation"):
         assert any("--data-repo" in a.option_strings for a in modes[m]._actions), m
 
