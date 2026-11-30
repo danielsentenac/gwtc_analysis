@@ -48,6 +48,64 @@ def _background_worker(args):
 
 
 # ---------------------------------------------------------------------------
+# the LVK residual test, for comparison
+# ---------------------------------------------------------------------------
+RESIDUALS_URL = "https://dcc.ligo.org/public/0208/P2600410/001/RES.tar.gz"
+RESIDUALS_REF = "LVK, GWTC-5.0: Tests of General Relativity (LIGO-P2500781), data release LIGO-P2600410"
+
+
+def read_residuals(tgz) -> dict:
+    """{event: dict(p_value, snr90, ff90, snr_gr, n)} from the residual-test tables of the LVK release (one text
+    file per catalog, columns Event p-value SNR90 FF90 SNR_GR N), read in the archive without extracting it."""
+    import tarfile
+
+    out = {}
+    with tarfile.open(tgz) as tar:
+        for m in tar.getmembers():
+            if not (m.isfile() and m.name.endswith("_residuals.txt")):
+                continue
+            for line in tar.extractfile(m).read().decode().splitlines():
+                p = line.split()
+                if len(p) != 6 or p[0] in ("#", "Event"):
+                    continue
+                try:
+                    out[p[0]] = dict(p_value=float(p[1]), snr90=float(p[2]), ff90=float(p[3]), snr_gr=float(p[4]),
+                                     n=int(p[5]))
+                except ValueError:
+                    continue
+    return out
+
+
+def residual_entry(table: dict, event: str) -> Optional[dict]:
+    """The line of `event` in the residual table: its name, or the only event of the table on the same day (the
+    tables name GW150914 or GW190412A what the PE releases name GW150914_095045 or GW190412_053044)."""
+    if event in table:
+        return table[event]
+    same_day = [k for k in table if k[:8] == event[:8]]
+    return table[same_day[0]] if len(same_day) == 1 else None
+
+
+def lvk_residuals() -> dict:
+    """The residual-test table of the GWTC-5.0 tests of general relativity (89 kB, downloaded once into the
+    Zenodo cache); empty when it cannot be downloaded: the report then leaves the comparison out."""
+    from . import mirror
+    from .data_repo import zenodo_cache_dir
+    from .parameters_estimation import _download_http_with_progress
+
+    p = zenodo_cache_dir() / "dcc_P2600410_RES.tar.gz"
+    try:
+        if p.exists():
+            mirror.cached(RESIDUALS_URL)
+        else:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            mirror.fetch_to(RESIDUALS_URL, p, lambda u, d: _download_http_with_progress(u, d, desc=p.name), log=_log)
+        return read_residuals(p)
+    except Exception as e:                         # no network, a changed release: the report does without
+        _log(f"LVK residual-test table not read ({type(e).__name__}: {e}): comparison left out")
+        return {}
+
+
+# ---------------------------------------------------------------------------
 # combination of the events
 # ---------------------------------------------------------------------------
 def event_result(wd: Path) -> Optional[dict]:
@@ -241,6 +299,7 @@ def write_report(wd: Path, events: list[str], out_report_html: Optional[str], ou
 
     plots = wd / "plots"
     rows, paras, images, result = [], [], [], {}
+    residuals = lvk_residuals()
     paras.append(
         "<b>Echoes after the ringdown</b>, with the template of Abedi, Dykaar and Afshordi (arXiv:1612.00266): "
         "copies of the end of the signal, of alternating sign and damped by γ at each one, every Δt after the "
@@ -293,6 +352,14 @@ def write_report(wd: Path, events: list[str], out_report_html: Optional[str], ou
             images.append(plot_background(lams, res["Lambda"], plots / f"{e}_background.png",
                                           f"{e}: {len(lams)} off-source injections without echoes",
                                           f"{e}: $\\mathcal{{D}}$ = {res['Lambda']:.2f}"))
+        lvk = residual_entry(residuals, e)
+        if lvk:
+            row.update(lvk_residual_p_value=lvk["p_value"], lvk_residual_snr90=lvk["snr90"],
+                       lvk_fitting_factor90=lvk["ff90"], lvk_snr=lvk["snr_gr"])
+            head += (f" <b>LVK residual test</b> of the same event (what is left after the best fit, whatever its "
+                     f"shape): p = {lvk['p_value']:.2f} over {lvk['n']} off-source runs, residual SNR below "
+                     f"{lvk['snr90']:.2f} at 90%, fitting factor at least {lvk['ff90']:.4f}, SNR of the fit "
+                     f"{lvk['snr_gr']:.1f}.")
         result[e] = {k: v for k, v in row.items() if k != "event"}
         paras.append(head)
         rows.append(row)
@@ -321,6 +388,11 @@ def write_report(wd: Path, events: list[str], out_report_html: Optional[str], ou
                      "after the merger. The echoes that would fall after the end of the segment are left out. The "
                      "noise spectra are those of the PE segment, also on the off-source segments. A p-value cannot "
                      "be smaller than 1 / (background size + 1).")
+        if any("lvk_residual_p_value" in r for r in rows):
+            paras.append(f"The residual test is that of {RESIDUALS_REF}: the best-fit waveform is subtracted and the "
+                         "coherent power left in the detectors is compared with off-source noise. It looks for any "
+                         "leftover signal, the echo search for one shape: the two p-values need not agree, but a "
+                         "poor fit of the event would show in both.")
         write_simple_html_report(out_report_html, title="Echoes: " + ", ".join(events), paragraphs=paras,
                                  images=[str(i) for i in images],
                                  tables=[("Events", table.to_html(index=False, float_format=lambda x: f"{x:.4g}",

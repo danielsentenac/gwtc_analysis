@@ -139,7 +139,13 @@ deviances gives more weight to the loud ones.
 3. **`background`**: in each off-source segment, the fit without echoes of the event is injected at the same place
    in the segment and step 2 is rerun, started from the injected parameters.
 4. **`combine`**: the events of `--event` that have a fit and a background (`<workdir>/combined.json`).
-5. **`report`**.
+5. **`report`**. Next to each event it gives the **LVK residual test** of the same event, from the data release of
+   the GWTC-5.0 tests of general relativity [\[144\]](../references.md#ref-144) (`RES.tar.gz`, 89 kB, LIGO DCC
+   P2600410, downloaded once into the Zenodo cache; 167 events from GWTC-1 to GWTC-5.0): the p-value of the power
+   left after subtracting the best-fit waveform, against about 200 off-source runs, the 90% upper limit on the
+   residual SNR and the 90% lower limit on the fitting factor. An event is matched by its name, or as the only
+   event of the table on that day (the table names GW150914 what the PE release names GW150914_095045). Without
+   network the comparison is left out.
 
 `--jobs` runs the events (fit) and the segments (background) in parallel. There is no Slurm executor: a segment
 takes about 2 CPU-minutes ([on a cluster](#on-a-cluster): one job per segment).
@@ -158,6 +164,7 @@ Run of 30 November 2026 (`gwtc_analysis echoes --jobs 3`, the default options): 
 | best echo parameters | \(\Delta t_{\rm echo}\) = 0.2918 s, first echo at 0.991 \(\Delta t_{\rm echo}\), cut \(t_0\) = −0.01 \(\overline{\Delta t}_{\rm echo}\), γ = 0.9, A = 0.039, 31 echoes |
 | background, 100 off-source segments | median \(\mathcal{D}\) = 12.6 (5–95%: 8.6–18.7) |
 | **p-value** | **0.34** (33 of 100 segments at or above the event) |
+| LVK residual test of the event [\[144\]](../references.md#ref-144) | p = 0.22 over 199 off-source runs; residual SNR < 7.40 (90%); fitting factor ≥ 0.9955 |
 
 **No evidence for echoes**: the event's \(\mathcal{D}\) is what noise gives, a third of the off-source segments
 doing at least as well. An SNR of 3.7 looks like something only until the search is counted: about 630 delays,
@@ -187,7 +194,8 @@ Three remarks on the run:
   for A ≈ 0.055: the search is sensitive to a first echo of about 6% of the signal's amplitude. This is an
   indication from one injection, not an upper limit.
 
-The network SNR of the fit is 75.5 (49.7 in H1, 56.8 in L1), against 76.9 quoted by the LVK. The residual of the fit
+The network SNR of the fit is 75.5 (49.7 in H1, 56.8 in L1), against 76.9 quoted by the LVK (77.8 for the fit of
+its residual test). The residual of the fit
 has more power than the noise spectra of the PE segment predict (\(\chi^2\) per degree of freedom 1.44 in H1, 1.16
 in L1, over the 16 s): these spectra were estimated for 8 s around the event. The background, analysed with the
 same spectra, carries the same excess.
@@ -208,6 +216,7 @@ analysis of its GWTC-2.1 PE file; its fit and its background were run on the LIG
 | best \(\Delta t_{\rm echo}\) (s), γ, A | 0.2918, 0.9, 0.039 | 0.3091, 0.9, 0.170 |
 | background median \(\mathcal{D}\) (5–95%) | 12.6 (8.6–18.7) | 16.9 (12.2–21.9) |
 | p-value | 0.34 | 0.80 |
+| LVK residual test: p-value; residual SNR (90%); fitting factor | 0.22; < 7.40; ≥ 0.9955 | 0.47; < 6.13; ≥ 0.97 |
 
 **Combined**: \(\sum \mathcal{D}\) = 27.83, p = **0.68** against the sums of the two backgrounds; Fisher's
 combination of the two p-values gives 0.62. No evidence for echoes in either event or together.
@@ -239,6 +248,16 @@ slightly on the machine (numpy and LAL versions): the same segment gave \(\mathc
 on a laptop, with the same best delay and damping. The event should therefore be fitted on the machine of its
 background (GW150914: \(\mathcal{D}\) = 14.00 at Caltech, 14.03 on the laptop).
 
+### Against the LVK residual test
+
+The residual test asks a broader question than the echo search: after the best-fit waveform is subtracted, is the
+coherent power left in the detectors more than noise gives, whatever its shape? The echo search asks whether one
+shape, the echo train, is in that residual. Both rest on the same step, the fit without echoes, and both find
+nothing for the two events (GW250114: 0.22 and 0.34; GW150914: 0.47 and 0.80). The p-values measure different
+things and need not agree, but a poor fit of the event would show in both: the fitting factor of at least 0.9955
+for GW250114 says that the LVK fit captures at least 99.5% of the signal's SNR, and our fit, made with another
+waveform version and without calibration model, reaches 97% of its SNR (75.5 against 77.8).
+
 ## Limits
 
 - **One model of echoes.** The delay is that of a structure one Planck length from the horizon; another distance
@@ -264,7 +283,8 @@ background (GW150914: \(\mathcal{D}\) = 14.00 at Caltech, 14.03 on the laptop).
   the run; see [Which PE file is read](../data-sources.md#which-pe-file-is-read);
 - `--out-report` (HTML): for each event the remnant, the predicted delay, the fit, \(\mathcal{D}\), the best echo
   parameters, the background and the p-value; the combination; the plots;
-- `--out-summary` (TSV): one line per event (and `combined`);
+- `--out-summary` (TSV): one line per event (and `combined`), with the LVK residual-test values of the event
+  (`lvk_residual_p_value`, `lvk_residual_snr90`, `lvk_fitting_factor90`, `lvk_snr`);
 - `<workdir>/<event>/`: `event.json` (settings, remnant, predicted delay), `no_echo.json` (the fit without echoes),
   `echoes.json` (\(\mathcal{D}\), stored as `Lambda`, the best echo parameters and the profile of \(\mathcal{D}\)
   against the delay), `background/inj_<k>.json`; `<workdir>/combined.json`; `<workdir>/plots/`

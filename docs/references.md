@@ -335,6 +335,9 @@ was checked against the arXiv API.
 **[143]** LVK, *Tests of general relativity with binary black holes from the second LIGO-Virgo Gravitational-Wave Transient Catalog*. Phys. Rev. D 103, 122002 (2021). Section on echoes: a template-based search on 31 events. [arXiv:2010.14529](https://arxiv.org/abs/2010.14529)
 {: #ref-143 }
 
+**[144]** LVK, *GWTC-5.0: Tests of General Relativity*. [LIGO-P2500781](https://dcc.ligo.org/LIGO-P2500781/public); data release [LIGO-P2600410](https://dcc.ligo.org/LIGO-P2600410/public) (the residual test: `RES.tar.gz`).
+{: #ref-144 }
+
 ## Rate evolution and stochastic background
 
 **[83]** E. S. Phinney, *A Practical Theorem on Gravitational Wave Backgrounds*. [arXiv:astro-ph/0108028](https://arxiv.org/abs/astro-ph/0108028)

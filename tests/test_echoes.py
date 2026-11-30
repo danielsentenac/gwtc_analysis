@@ -241,3 +241,29 @@ def test_analysis_recovers_injected_echoes(tmp_path):
     x = np.fft.irfft(h["H1"], n=len(an.ifos[0].time_array)) * fs
     t_peak = an.ifos[0].time_array[np.argmax(np.abs(x))]
     assert t_peak - tm["H1"] == pytest.approx(e["t_echo"], abs=0.01)
+
+
+def test_lvk_residual_table(tmp_path):
+    """The residual-test tables are read in the archive; an event is found by its name or as the only one of its
+    day."""
+    import io
+    import tarfile
+
+    files = {"RES/gwtc1_residuals.txt": "Event p-value SNR90 FF90 SNR_GR N\nGW150914 0.47 6.13 0.97 24.00 193\n",
+             "RES/gwtc5_residuals.txt": "# Event p-value SNR90 FF90 SNR_GR N\nGW250114_082203 0.22 7.40 0.99551 "
+                                        "77.85 199\nGW240615_113620 0.5 6.0 0.9 12.0 200\n"
+                                        "GW240615_160735 0.6 6.1 0.9 13.0 200\n",
+             "RES/README.md": "Event p-value SNR90 FF90 SNR_GR N\n"}
+    tgz = tmp_path / "RES.tar.gz"
+    with tarfile.open(tgz, "w:gz") as tar:
+        for name, text in files.items():
+            info = tarfile.TarInfo(name)
+            info.size = len(text.encode())
+            tar.addfile(info, io.BytesIO(text.encode()))
+    table = em.read_residuals(tgz)
+    assert len(table) == 4 and table["GW150914"] == dict(p_value=0.47, snr90=6.13, ff90=0.97, snr_gr=24.0, n=193)
+    assert em.residual_entry(table, "GW150914_095045")["p_value"] == 0.47
+    assert em.residual_entry(table, "GW250114")["n"] == 199
+    assert em.residual_entry(table, "GW240615_160735")["snr_gr"] == 13.0
+    assert em.residual_entry(table, "GW240615") is None                 # two events that day: no guess
+    assert em.residual_entry(table, "GW190521_030229") is None
