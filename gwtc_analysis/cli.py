@@ -173,6 +173,7 @@ def build_parser() -> argparse.ArgumentParser:
             "  gwtc_analysis area_law -h\n"
             "  gwtc_analysis continuous_waves -h\n"
             "  gwtc_analysis scalar_cloud -h\n"
+            "  gwtc_analysis echoes -h\n"
             "  gwtc_analysis stochastic -h\n"
             "  gwtc_analysis primordial_black_holes -h\n"
             "  gwtc_analysis neutron_star_eos -h\n"
@@ -653,6 +654,51 @@ def build_parser() -> argparse.ArgumentParser:
     p_sc.add_argument("--out-summary", default="scalar_cloud.tsv", help="Output TSV of the fits.")
 
     # ---------------------------------------------------------------------
+    # echoes
+    # ---------------------------------------------------------------------
+    p_ec = sub.add_parser(
+        "echoes",
+        help="Search for echoes after the ringdown of a binary black hole (template of Abedi, Dykaar & Afshordi).",
+        description=(
+            "Echoes after the ringdown: copies of the end of the signal, of alternating sign and damped, every\n"
+            "Delta t after the merger (Abedi, Dykaar & Afshordi, arXiv:1612.00266). Delta t is the delay of a\n"
+            "reflecting structure one Planck length outside the horizon, from the remnant mass and spin of the PE\n"
+            "file: about 0.3 s for a remnant of 68 solar masses. Each event has its own directory in --workdir.\n"
+            "Stages:\n"
+            "  prepare   : the PE file's settings, noise spectra, best samples and remnant; GWOSC strain of the event\n"
+            "              and of --n-background off-source segments within an hour of it;\n"
+            "  fit       : best fit without echoes (IMRPhenomXPHM), then the echo template added to it:\n"
+            "              deviance D = 2 (lnL_echoes - lnL_no_echoes);\n"
+            "  background: the fit without echoes injected into the off-source segments, same procedure (p-value);\n"
+            "  combine   : the events together: the sum of their D against the sums of their backgrounds;\n"
+            "  report    : HTML report with the search, the backgrounds and the combination.\n"
+        ),
+        formatter_class=argparse.RawTextHelpFormatter,
+    )
+    p_ec.add_argument("--event", nargs="+", default=["GW250114"],
+                      help="Event name(s), as in the GWTC PE releases (GW250114: the release of its discovery paper).")
+    p_ec.add_argument("--pe-file", default=None,
+                      help="PE file to read instead of the event's Zenodo file (with a single --event).")
+    p_ec.add_argument("--pe-label", default=None,
+                      help="Analysis of the PE file: settings, noise spectra, remnant, starting point of the fit "
+                           "(default: its IMRPhenomXPHM analysis).")
+    p_ec.add_argument("--workdir", default="echoes", help="Work directory (one sub-directory per event).")
+    p_ec.add_argument("--stages", nargs="+", default=["prepare", "fit", "background", "combine", "report"],
+                      choices=["prepare", "fit", "background", "combine", "report"], help="Stages to run.")
+    p_ec.add_argument("--duration", type=float, default=16.0,
+                      help="Length of the analysed segments (s), from the start of the PE segment: the echoes that "
+                           "end before its last 0.5 s are searched.")
+    p_ec.add_argument("--sampling-frequency", type=float, default=2048.0, help="Sampling frequency of the fits (Hz).")
+    p_ec.add_argument("--n-background", type=int, default=100,
+                      help="Off-source injections of the background of each event.")
+    p_ec.add_argument("--delay-credible", type=float, default=0.9,
+                      help="The delay between echoes is searched in this central credible interval of the delay "
+                           "predicted by the remnant samples.")
+    p_ec.add_argument("--jobs", type=int, default=1, help="Local parallel processes (fit, background).")
+    p_ec.add_argument("--out-report", default="echoes.html", help="Output HTML report path.")
+    p_ec.add_argument("--out-summary", default="echoes.tsv", help="Output TSV of the events.")
+
+    # ---------------------------------------------------------------------
     # stochastic
     # ---------------------------------------------------------------------
     p_sto = sub.add_parser(
@@ -1057,6 +1103,7 @@ def build_parser() -> argparse.ArgumentParser:
                         ("counterpart", "the PE file"), ("continuous_waves", "the LVK upper-limit files"),
                         ("primordial_black_holes", "the search-sensitivity injections and the sub-solar data release"),
                         ("area_law", "the GW250114 data release"), ("scalar_cloud", "the PE file"),
+                        ("echoes", "the PE file"),
                         ("neutron_star_eos", "the PE files and the GWTC-1 products of GW170817"),
                         ("build_unofficial_pe", "the GWTC-1 products of GW170817")):
         p._mode_parsers[mode].add_argument(
@@ -1369,6 +1416,19 @@ def main(argv=None) -> int:
                 jobs=args.jobs, executor=args.executor, python=args.python, slurm_options=args.slurm_option,
                 slurm_env_setup=args.slurm_env_setup, submit=args.submit, sample_models=args.sample_models,
                 tau_d=args.tau_d, npool=args.npool, out_report_html=args.out_report, out_summary_tsv=args.out_summary,
+            )
+            return 0
+
+        if args.mode == "echoes":
+            from .echoes_mode import run_echoes
+
+            if args.n_background < 1 or args.jobs < 1:
+                raise ValueError("--n-background and --jobs must be >= 1")
+            run_echoes(
+                events=args.event, workdir=args.workdir, stages=args.stages, pe_file=args.pe_file,
+                pe_label=args.pe_label, duration=args.duration, sampling_frequency=args.sampling_frequency,
+                n_background=args.n_background, delay_credible=args.delay_credible, jobs=args.jobs,
+                out_report_html=args.out_report, out_summary_tsv=args.out_summary,
             )
             return 0
 

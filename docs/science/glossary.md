@@ -32,6 +32,11 @@ is grouped by theme.
 |---|---|
 | **BBH / BNS / NSBH** | Binary black hole / binary neutron star / neutron star–black hole binary (written NS-NS and BH-NS by catalog_statistics) |
 | **Kerr black hole** | A rotating black hole of general relativity (Kerr 1963), the form an isolated, uncharged black hole settles into. Two numbers describe it completely, its mass M and its dimensionless spin χ = cJ/(GM²) from 0 (not rotating, the Schwarzschild black hole) to 1 (maximal): the no-hair theorem. Its horizon area is A = 8π (GM/c²)² (1 + √(1 − χ²)), used by [area_law](../modes/area-law.md); merger remnants typically have χ ≈ 0.7 |
+| **Horizon, exotic compact object** | The horizon is the surface of a black hole from inside which nothing comes out; for waves, a perfect absorber. An exotic compact object is a hypothetical body as compact as a black hole with a surface instead, about a Planck length outside the would-be horizon (firewall, fuzzball, gravastar), which reflects part of the waves ([Echoes and the horizon of black holes](echoes.md)) |
+| **Echoes** | Faint repetitions of the end of a binary signal, at regular intervals after the ringdown, expected if the remnant reflects waves instead of absorbing them: the waves bounce between the surface and the potential barrier, and part leaks out at each round trip ([echoes](../modes/echoes.md)) |
+| **Light ring, potential barrier** | The light ring is the circular orbit of light around a black hole (r = 3GM/c² without spin). Gravitational waves see a potential barrier that peaks near it: the ringdown is made of waves leaking from its top, and it is the outer wall of the cavity of the echoes |
+| **Tortoise coordinate r\*** | The radial coordinate in which waves near a black hole travel at the speed of light, r\* = r + (2GM/c²) ln(rc²/2GM − 1) without spin; it goes to −∞ at the horizon, which is why a wave takes hundreds of GM/c³ to reach a surface just outside it and come back |
+| **Planck length l_p** | √(ħG/c³) ≈ 1.6 × 10⁻³⁵ m, the scale at which quantum effects of gravity are expected; the distance from the horizon of the reflecting surface assumed by the echo delay, which depends on it only through ln(GM/c²l_p) ≈ 92 |
 | **ISCO, innermost stable circular orbit** | The smallest circular orbit a test body can keep around a black hole; closer in it plunges. Non-spinning: r = 6GM/c², GW frequency f_ISCO = c³/(6^(3/2) π G M) ≈ 4400 Hz × (M☉/M) for a total mass M: ~1600 Hz for 1.4 + 1.4 M☉, 220 Hz for 10 + 10, 68 Hz for 36 + 29, 18 Hz for 137 + 101 (below the band; see the waveform gallery of the [home page](../index.md)). Spin moves it inward for prograde orbits (to GM/c² at χ = 1) and outward for retrograde ones (to 9GM/c²), which is how X-ray disks measure black-hole spins. For a binary it is a test-particle guide, not a sharp boundary: roughly where the inspiral ends and the plunge starts, the peak of comparable-mass mergers coming at ~2–3 × f_ISCO; the BNS and NSBH spectra of [stochastic](../modes/stochastic.md) are cut there, and neutron-star binaries touch before reaching it |
 | **Primordial black hole (PBH)** | A black hole formed in the first fraction of a second after the Big Bang from the collapse of a dense region, not from a star; any mass is possible, set by the formation time. A dark-matter candidate, because it forms before the light elements and is not counted as baryons; \(f_\text{PBH}\) is the fraction of the dark matter it would make up ([Primordial black holes](primordial-black-holes.md)) |
 | **Sub-solar mass (SSM)** | A compact object below ~1 M☉, which stars do not leave behind as neutron stars or black holes: the cleanest signature of a PBH merger. LVK alerts carry HasSSM, the probability that a component is below 1 M☉ |
@@ -120,7 +125,7 @@ is grouped by theme.
 | **Kernel density estimate (KDE)** | A smooth density built by placing a kernel (e.g. a Gaussian) on each sample; Silverman's rule sets its width, 1.06 σ n^−1/5 for n samples |
 | **MAP, HDI, equal-tailed interval** | The maximum a posteriori is the peak of the posterior; the highest-density interval is the narrowest interval holding a given probability; the equal-tailed interval leaves the same probability (e.g. 5%) on each side |
 | **P–P test** | A check of the credible intervals on simulated events: the fraction of true values inside each credible level should equal that level, tested with a Kolmogorov–Smirnov p-value |
-| **Off-source background, p-value** | The same analysis run on stretches of noise near the event (with a vacuum signal injected) gives what noise alone produces; the p-value is the fraction of that background at least as extreme as the event, (k + 1)/(n + 1) for k of n segments ([scalar_cloud](../modes/scalar-cloud.md)) |
+| **Off-source background, p-value** | The same analysis run on stretches of noise near the event (with the fitted signal injected, without the effect searched for) gives what noise alone produces; the p-value is the fraction of that background at least as extreme as the event, (k + 1)/(n + 1) for k of n segments ([scalar_cloud](../modes/scalar-cloud.md), [echoes](../modes/echoes.md)) |
 | **False-positive probability (FPP)** | In [lens_pairs](../modes/lens-pairs.md), the fraction of the pairs of the selection with a statistic at least that of a given pair (itself included): a flagged pair is a candidate, not a detection |
 
 ### Sky localization
@@ -187,9 +192,10 @@ Some symbols mean different things on different pages; the context says which:
 
 - **α**: the boson–black-hole coupling (scalar_cloud), the slope of the χ_eff–q relation (spin_population), the slope of the primary-mass power law (PLP), the slope of the Schechter function (galaxy_catalog);
 - **β**: the pairing slope of the secondary mass (PLP, FullPop-4.0), the detectable fraction as a function of H₀ (bright siren);
+- **γ**: the damping from one echo to the next (echoes);
 - **κ**: the slope of the rate at low redshift, R(z) = R₀ (1+z)^κ with κ = 2.9 (rates), the high-redshift fall of the Madau–Dickinson shape (hubble_constant), the spin-induced quadrupole coefficient (tidal deformability);
 - **λ**: the fraction in the Gaussian peak (PLP), the dimensional tidal deformability (Q_ij = −λ E_ij);
-- **Λ**: the population hyperparameters (spectral siren, selection effects), the tidal deformability (neutron_star_eos), the likelihood-ratio statistic of scalar_cloud;
+- **Λ**: the population hyperparameters (spectral siren, selection effects), the tidal deformability (neutron_star_eos), the likelihood-ratio statistic of scalar_cloud (the deviance 𝒟 of its page, and of echoes);
 - **μ, σ**: the mean and width of a mass peak or of the χ_eff distribution; also a lens magnification (μ±) and the velocity dispersion of a lens galaxy (σ);
 - **ψ**: the polarization angle, the Madau–Dickinson shape ψ(z);
 - **ε**: the ellipticity of a neutron star (continuous_waves), the exponent of the luminosity weight of galaxies (galaxy_catalog).
@@ -278,6 +284,15 @@ Some symbols mean different things on different pages; the context says which:
 | **Cloud density ρ̄_φ** | The mean density of the scalar field within r_φ (g/cm³); 0 is vacuum |
 | **τ_d** | The delay between the formation of the black hole and the merger, used by the superradiance prior (default 10⁶ yr) |
 | **Λ (scalar_cloud)** | 2 (ln L_cloud − ln L_vacuum), the likelihood-ratio statistic of the cloud model over vacuum (≥ 0), calibrated on off-source noise: not the tidal Λ |
+
+### Echoes
+
+| Parameter | Definition |
+|---|---|
+| **Delay Δt_echo** | The time between two echoes, a round trip between the reflecting surface and the potential barrier: ≈ (8GM/c³) ln(GM/c²l_p) to leading order, with M the detector-frame mass of the remnant; 0.29 s for 68 M☉ and a spin of 0.68 |
+| **t_echo, t₀** | The time of the first echo after the merger (0.99–1.01 Δt_echo) and the time before the merger from which the fitted signal is kept in the template (0 to 0.1 Δt_echo) |
+| **γ, A** | The damping of the amplitude from one echo to the next (0.1–0.9), and the amplitude of the first echo relative to the signal (A ≥ 0) |
+| **𝒟 (echoes)** | 2 (ln L_echoes − ln L_no echoes), the squared matched-filter SNR of the best echo template on the residual of the fit without echoes; positive in noise, read against the off-source background |
 
 ### Stochastic background
 

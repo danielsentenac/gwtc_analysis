@@ -217,6 +217,25 @@ Every option of every mode, generated from `gwtc_analysis/cli.py` by
 | `--out-summary` | `scalar_cloud.tsv` | Output TSV of the fits. |
 | `--data-repo` | `zenodo` | Where the PE file are downloaded from: zenodo, their public sources (Zenodo, LIGO DCC); s3, the MinIO mirror (faster); or galaxy, the public usegalaxy.org history. The files are the same: a file the mirror does not have comes from its public source. |
 
+## `echoes`
+
+| Option | Default | Description |
+|---|---:|---|
+| `-h, --help` | `` | show this help message and exit |
+| `--event` | `['GW250114']` | Event name(s), as in the GWTC PE releases (GW250114: the release of its discovery paper). |
+| `--pe-file` | `` | PE file to read instead of the event's Zenodo file (with a single --event). |
+| `--pe-label` | `` | Analysis of the PE file: settings, noise spectra, remnant, starting point of the fit (default: its IMRPhenomXPHM analysis). |
+| `--workdir` | `echoes` | Work directory (one sub-directory per event). |
+| `--stages` | `['prepare', 'fit', 'background', 'combine', 'report']` | Stages to run. |
+| `--duration` | `16.0` | Length of the analysed segments (s), from the start of the PE segment: the echoes that end before its last 0.5 s are searched. |
+| `--sampling-frequency` | `2048.0` | Sampling frequency of the fits (Hz). |
+| `--n-background` | `100` | Off-source injections of the background of each event. |
+| `--delay-credible` | `0.9` | The delay between echoes is searched in this central credible interval of the delay predicted by the remnant samples. |
+| `--jobs` | `1` | Local parallel processes (fit, background). |
+| `--out-report` | `echoes.html` | Output HTML report path. |
+| `--out-summary` | `echoes.tsv` | Output TSV of the events. |
+| `--data-repo` | `zenodo` | Where the PE file are downloaded from: zenodo, their public sources (Zenodo, LIGO DCC); s3, the MinIO mirror (faster); or galaxy, the public usegalaxy.org history. The files are the same: a file the mirror does not have comes from its public source. |
+
 ## `stochastic`
 
 | Option | Default | Description |

@@ -450,7 +450,10 @@ def add_credible_areas(df: pd.DataFrame, catalogs: List[str], *, data_repo: str 
                        tag: str = "catalog_statistics") -> pd.DataFrame:
     """Fill `column` of `df` (rows with a `catalog_key`) with the sky area (deg²) of the `cred` credible region of
     each event's skymap, read from `data_repo` (zenodo, s3 or galaxy, the mirrors falling back to Zenodo).
-    Events without a skymap get NaN. Modifies and returns `df`."""
+    Events without a skymap get NaN. Modifies and returns `df`. The number of maps read from each source is
+    recorded for the report (report.record_skymaps)."""
+    from .report import record_skymaps as count
+
     df[column] = np.nan
 
     zenodo_cache_dir = ".cache_gwosc"
@@ -472,6 +475,7 @@ def add_credible_areas(df: pd.DataFrame, catalogs: List[str], *, data_repo: str 
                 zenodo_version=(zenodo_versions or {}).get(_reg.products_catalog(cat)),   # GWTC-1: its maps are GWTC-2.1's
             )
             df.loc[m, column] = tmp[column].values
+            count(cat, "Zenodo", tmp[column].notna().sum())
             continue
 
         staged = data_repo == "galaxy" and (Path(f"{cat}-SKYMAPS").exists()
@@ -486,6 +490,7 @@ def add_credible_areas(df: pd.DataFrame, catalogs: List[str], *, data_repo: str 
 
             version = (zenodo_versions or {}).get(_reg.products_catalog(cat))
             label = repo_label(data_repo)
+            why = f"not on the {label}"
             try:
                 tmp = gw.add_localization_area_from_s3(
                     df.loc[m],
@@ -502,7 +507,9 @@ def add_credible_areas(df: pd.DataFrame, catalogs: List[str], *, data_repo: str 
                 df.loc[m, column] = tmp[column].values
             except Exception as e:
                 print(f"[{tag}] {label} failed for {cat} ({type(e).__name__}: {e}): using Zenodo")
+                why = f"{label} failed"
             rest = m & df[column].isna()
+            count(cat, label, (m & ~rest).sum())
             if rest.any():
                 print(f"[{tag}] {int(rest.sum())} {cat} skymap(s) not on the {label}: from Zenodo")
                 tmp = gw.add_localization_area_from_zenodo(
@@ -516,6 +523,7 @@ def add_credible_areas(df: pd.DataFrame, catalogs: List[str], *, data_repo: str 
                     zenodo_version=version,
                 )
                 df.loc[rest, column] = tmp[column].values
+                count(cat, f"Zenodo ({why})", tmp[column].notna().sum())
             continue
 
         if data_repo == "galaxy":
@@ -555,6 +563,7 @@ def add_credible_areas(df: pd.DataFrame, catalogs: List[str], *, data_repo: str 
                 )
 
             df.loc[m, column] = tmp[column].values
+            count(cat, "Galaxy collection", tmp[column].notna().sum())
             continue
 
         raise ValueError(

@@ -110,6 +110,9 @@ about 110 times per second; in a naive picture its equator moves at about a thir
   5% of the total). Area still grows because it scales as the mass squared: one black hole of mass close to
   \(m_1 + m_2\) has more area than two of masses \(m_1\) and \(m_2\). The [area_law](../modes/area-law.md)
   mode measures both sides for GW250114.
+- **Echoes.** The remnant mass and spin also fix when echoes of the merger would arrive if the remnant had a
+  reflecting surface instead of a horizon: every 0.29 s for GW250114
+  ([Echoes and the horizon of black holes](echoes.md), [echoes](../modes/echoes.md) mode).
 - **The remnant of each event.** [parameters_estimation](../modes/parameters-estimation.md) summarizes, for
   every PE label, the remnant mass and spin stored in the samples.
 
