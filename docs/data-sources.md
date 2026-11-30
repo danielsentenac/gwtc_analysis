@@ -104,6 +104,8 @@ Skymap tarballs are cached per Zenodo record, and the PE index is rebuilt when t
 change. If zenodo.org is unreachable, the cached listing is used; with no cache at all, the latest
 version falls back to the record of the table above.
 
+The reports of the modes that read sky maps (`catalog_statistics --include-area`, `event_selection`, `search_skymaps`, the coincidences, the 3D sky map of `parameters_estimation`) list them under **Sky maps of this run**: the number of maps of each release taken from each source (Zenodo, the S3 mirror, the Galaxy history, a staged Galaxy collection). With a mirror, a row `Zenodo (not on the Galaxy history)` counts the maps that came from Zenodo instead.
+
 ## Which PE file is read
 
 The PE release of an event holds one file per event from GWTC-4.0 on (`*-combined_PEDataRelease.hdf5`),

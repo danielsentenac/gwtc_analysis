@@ -12,7 +12,7 @@ import numpy as np
 
 from .read_skymap import plot_skymap_with_ra_dec
 from .catalog_registry import products_catalog as _products_catalog
-from .report import options_html
+from .report import options_html, record_skymaps
 
 
 def _tqdm_or_none():
@@ -205,6 +205,7 @@ def run_search_skymaps(
                         finally:
                             resp.close()
                             resp.release_conn()
+                        record_skymaps(catalog, repo_label(mirror))
 
                         before_len = len(rows)
                         _process_one_skymap_s3_object(
@@ -268,6 +269,7 @@ def run_search_skymaps(
         import tarfile
 
         prefer = "Mixed" if skymap_label.lower() == "any" else skymap_label
+        zenodo_label = "Zenodo" + (f" (not on the {repo_label(mirror)})" if mirror else "")
 
         tqdm = _tqdm_or_none()
         matched = 0
@@ -321,6 +323,7 @@ def run_search_skymaps(
                         if f is None:
                             raise OSError(f"could not extract {member_name}")
                         data = f.read()
+                        record_skymaps(catalog, zenodo_label)
 
                         before_len = len(rows)
                         _process_one_skymap_zenodo_member(
@@ -419,6 +422,7 @@ def run_search_skymaps(
                 continue
 
             for skymap_path in _one_map_per_event(list(_iter_skymaps(base_path)), wf):
+                record_skymaps(catalog, "Galaxy collection")
                 _process_one_skymap(
                     rows=rows,
                     catalog=catalog,
