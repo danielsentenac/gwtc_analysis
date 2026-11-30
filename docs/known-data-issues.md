@@ -89,7 +89,7 @@ certified by InCommon, chains to a root still in the bundle and is not affected.
 | gwosc package: event API, data URLs (`event_gps`, `get_urls`) | fails | works | works |
 | gwpy `TimeSeries.fetch_open_data` (download through astropy) | fails | **fails** | works |
 | gwtc_analysis: event lists, catalogs, PE files (requests, urllib) | fails | works | works |
-| gwtc_analysis: strain data (`parameters_estimation` overlay, `scalar_cloud`, `build_unofficial_pe`, through gwpy) | fails | **fails** | works |
+| gwtc_analysis: strain data (`parameters_estimation` overlay, `scalar_cloud`, `echoes`, `build_unofficial_pe`, through gwpy) | fails | **fails** | works |
 
 astropy, which downloads the files for gwpy, takes its CA file from `certifi.where()` whenever certifi is
 installed and ignores the environment variables.

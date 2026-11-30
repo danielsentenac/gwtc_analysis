@@ -689,6 +689,40 @@ mkdir -p plots work &&
     --out-report 'report.html'
     --out-summary 'table.tsv'
     && mv 'report.html' '$report' && mv 'table.tsv' '$table'
+#elif str($mode.mode) == "echoes":
+    gwtc_analysis echoes
+    #if str($mode.event).strip():
+        --event
+        #for $t in str($mode.event).split():
+            '$t'
+        #end for
+    #end if
+    #if $mode.pe_file:
+        --pe-file '$mode.pe_file'
+    #end if
+    #if str($mode.pe_label).strip():
+        --pe-label '$mode.pe_label'
+    #end if
+    #if str($mode.duration) not in ('', 'None'):
+        --duration '$mode.duration'
+    #end if
+    #if str($mode.sampling_frequency) not in ('', 'None'):
+        --sampling-frequency '$mode.sampling_frequency'
+    #end if
+    #if str($mode.n_background) not in ('', 'None'):
+        --n-background '$mode.n_background'
+    #end if
+    #if str($mode.delay_credible) not in ('', 'None'):
+        --delay-credible '$mode.delay_credible'
+    #end if
+    --jobs "\${GALAXY_SLOTS:-1}"
+    #if str($mode.data_repo) not in ('', 'None'):
+        --data-repo '$mode.data_repo'
+    #end if
+    --workdir work
+    --out-report 'report.html'
+    --out-summary 'table.tsv'
+    && mv 'report.html' '$report' && mv 'table.tsv' '$table'
 #elif str($mode.mode) == "build_unofficial_pe":
     gwtc_analysis build_unofficial_pe
     --src-name '$mode.src_name'
@@ -729,6 +763,7 @@ mkdir -p plots work &&
         <option value="area_law">Hawking's area law with GW250114</option>
         <option value="continuous_waves">Continuous-wave upper limits</option>
         <option value="scalar_cloud">Black hole in a scalar-field cloud (best fit)</option>
+        <option value="echoes">Echoes after the ringdown</option>
         <option value="build_unofficial_pe">GW170817 PE bundle from the GWTC-1 products</option>
         <option value="zenodo_releases">Zenodo release versions</option>
       </param>
@@ -1158,6 +1193,20 @@ mkdir -p plots work &&
           <option value="galaxy">galaxy</option>
         </param>
       </when>
+      <when value="echoes">
+        <param argument="--event" label="Event" help="Event name(s), as in the GWTC PE releases (GW250114: the release of its discovery paper)." type="text" value="GW250114" optional="true"/>
+        <param name="pe_file" label="PE file" help="PE file to read instead of the event's Zenodo file (with a single --event)." type="data" format="h5" optional="true"/>
+        <param argument="--pe-label" label="PE analysis (label)" help="Analysis of the PE file: settings, noise spectra, remnant, starting point of the fit (default: its IMRPhenomXPHM analysis)." type="text" value="" optional="true"/>
+        <param argument="--duration" label="Length of the analysed segments (s)" help="Length of the analysed segments (s), from the start of the PE segment: the echoes that end before its last 0.5 s are searched." type="float" value="16.0"/>
+        <param argument="--sampling-frequency" label="Sampling frequency (Hz)" help="Sampling frequency of the fits (Hz)." type="float" value="2048.0"/>
+        <param argument="--n-background" label="Number of background injections" help="Off-source injections of the background of each event." type="integer" value="100"/>
+        <param argument="--delay-credible" label="Credible interval of the echo delay" help="The delay between echoes is searched in this central credible interval of the delay predicted by the remnant samples." type="float" value="0.9"/>
+        <param argument="--data-repo" label="Data repository" help="Where the PE file are downloaded from: zenodo, their public sources (Zenodo, LIGO DCC); s3, the MinIO mirror (faster); or galaxy, the public usegalaxy.org history. The files are the same: a file the mirror does not have comes from its public source." type="select">
+          <option value="zenodo" selected="true">zenodo</option>
+          <option value="s3">s3</option>
+          <option value="galaxy">galaxy</option>
+        </param>
+      </when>
       <when value="build_unofficial_pe">
         <param argument="--src-name" label="Event name" help="Source event name (e.g. GW170817)." type="select">
           <option value="GW170817" selected="true">GW170817</option>
@@ -1187,10 +1236,10 @@ mkdir -p plots work &&
       <filter>mode['mode'] in ('build_unofficial_pe',)</filter>
     </data>
     <data name="report" format="html" label="${tool.name} on ${on_string}: Report">
-      <filter>mode['mode'] in ('catalog_statistics', 'search_skymaps', 'parameters_estimation', 'rates', 'hubble_constant_bright', 'hubble_constant_joint', 'counterpart', 'neutron_star_eos', 'spin_population', 'lens_pairs', 'stochastic', 'primordial_black_holes', 'area_law', 'continuous_waves', 'scalar_cloud')</filter>
+      <filter>mode['mode'] in ('catalog_statistics', 'search_skymaps', 'parameters_estimation', 'rates', 'hubble_constant_bright', 'hubble_constant_joint', 'counterpart', 'neutron_star_eos', 'spin_population', 'lens_pairs', 'stochastic', 'primordial_black_holes', 'area_law', 'continuous_waves', 'scalar_cloud', 'echoes')</filter>
     </data>
     <data name="table" format="tabular" label="${tool.name} on ${on_string}: Table">
-      <filter>mode['mode'] in ('catalog_statistics', 'event_selection', 'search_skymaps', 'rates', 'hubble_constant_bright', 'hubble_constant_joint', 'counterpart', 'neutron_star_eos', 'spin_population', 'lens_pairs', 'stochastic', 'primordial_black_holes', 'area_law', 'continuous_waves', 'scalar_cloud')</filter>
+      <filter>mode['mode'] in ('catalog_statistics', 'event_selection', 'search_skymaps', 'rates', 'hubble_constant_bright', 'hubble_constant_joint', 'counterpart', 'neutron_star_eos', 'spin_population', 'lens_pairs', 'stochastic', 'primordial_black_holes', 'area_law', 'continuous_waves', 'scalar_cloud', 'echoes')</filter>
     </data>
     <data name="table2" format="tabular" label="${tool.name} on ${on_string}: Events">
       <filter>mode['mode'] in ('rates',)</filter>
@@ -1200,19 +1249,20 @@ mkdir -p plots work &&
     </data>
     <collection name="tables" type="list" label="${tool.name} on ${on_string}: Extra tables">
       <discover_datasets pattern="table\.(?P&lt;designation&gt;.+)\.tsv" format="tabular" directory="."/>
-      <filter>mode['mode'] in ('catalog_statistics', 'event_selection', 'search_skymaps', 'rates', 'hubble_constant_bright', 'hubble_constant_joint', 'counterpart', 'neutron_star_eos', 'spin_population', 'lens_pairs', 'stochastic', 'primordial_black_holes', 'area_law', 'continuous_waves', 'scalar_cloud')</filter>
+      <filter>mode['mode'] in ('catalog_statistics', 'event_selection', 'search_skymaps', 'rates', 'hubble_constant_bright', 'hubble_constant_joint', 'counterpart', 'neutron_star_eos', 'spin_population', 'lens_pairs', 'stochastic', 'primordial_black_holes', 'area_law', 'continuous_waves', 'scalar_cloud', 'echoes')</filter>
     </collection>
     <collection name="plots" type="list" label="${tool.name} on ${on_string}: Plots">
       <discover_datasets pattern="(?P&lt;designation&gt;.+)\.png" format="png" directory="plots"/>
       <discover_datasets pattern="(?P&lt;designation&gt;.+)\.png" format="png" directory="work/plots"/>
-      <filter>mode['mode'] in ('area_law', 'catalog_statistics', 'continuous_waves', 'counterpart', 'hubble_constant_bright', 'hubble_constant_joint', 'lens_pairs', 'neutron_star_eos', 'parameters_estimation', 'primordial_black_holes', 'rates', 'scalar_cloud', 'search_skymaps', 'spin_population', 'stochastic')</filter>
+      <filter>mode['mode'] in ('area_law', 'catalog_statistics', 'continuous_waves', 'counterpart', 'echoes', 'hubble_constant_bright', 'hubble_constant_joint', 'lens_pairs', 'neutron_star_eos', 'parameters_estimation', 'primordial_black_holes', 'rates', 'scalar_cloud', 'search_skymaps', 'spin_population', 'stochastic')</filter>
     </collection>
   </outputs>
   <tests>
     <!-- Modes without a test, and why: rates and primordial_black_holes download the LVK search-sensitivity
          injections (~900 MB); neutron_star_eos the PE files of two events and a joint fit; spin_population the PE
          files of ~140 events and an MCMC; lens_pairs the PE files of every O4a event; scalar_cloud a PE file and a
-         fit of several minutes. -->
+         fit of several minutes; echoes a PE file, the strain of the event and of its off-source segments, and a
+         fit of each (about 2 CPU-minutes per segment). -->
     <test expect_num_outputs="4">
       <conditional name="mode">
         <param name="mode" value="catalog_statistics"/>
@@ -1433,6 +1483,7 @@ Analyses
 * **Hawking's area law with GW250114** (``gwtc_analysis area_law``): Test Hawking's area law with GW250114 (inspiral against ringdown, LVK data release). `Documentation <https://danielsentenac.github.io/gwtc_analysis/modes/area-law/>`__
 * **Continuous-wave upper limits** (``gwtc_analysis continuous_waves``): Continuous waves: the LVK upper limits (known pulsars, all-sky, boson clouds) and a boson-mass band. `Documentation <https://danielsentenac.github.io/gwtc_analysis/modes/continuous-waves/>`__
 * **Black hole in a scalar-field cloud (best fit)** (``gwtc_analysis scalar_cloud --stages prepare fit report``): Is a binary black hole better fitted with a scalar-field cloud around it (IMRPhenomXPHM_Scalar)? `Documentation <https://danielsentenac.github.io/gwtc_analysis/modes/scalar-cloud/>`__
+* **Echoes after the ringdown** (``gwtc_analysis echoes``): Search for echoes after the ringdown of a binary black hole (template of Abedi, Dykaar &amp; Afshordi). `Documentation <https://danielsentenac.github.io/gwtc_analysis/modes/echoes/>`__
 * **GW170817 PE bundle from the GWTC-1 products** (``gwtc_analysis build_unofficial_pe``): Build an unofficial PESummary-compatible PE bundle from locally cached source files. `Documentation <https://danielsentenac.github.io/gwtc_analysis/modes/unofficial-pe/>`__
 * **Zenodo release versions** (``gwtc_analysis zenodo_releases``): List the Zenodo release versions of each catalog (for --zenodo-version). `Documentation <https://danielsentenac.github.io/gwtc_analysis/modes/../data-sources/>`__
 

@@ -15,8 +15,8 @@ the residual), `background` (the same procedure on the fit injected into the off
 `report`. First event: GW250114 (𝒟 = 13.83 against a background median of 12.6 over 100 off-source segments, p = 0.34: no
 evidence for echoes); with GW150914 (𝒟 = 14.00, p = 0.80; background run on HTCondor at Caltech) the combination gives
 p = 0.68. The report gives the LVK residual test of each event next to its echo
-result (GWTC-5.0 tests of GR, LIGO-P2600410: GW250114 p = 0.22, fitting factor ≥ 0.9955). Local only (`--jobs`), about 2 CPU-minutes per segment. Not in
-the Galaxy wrapper yet. Docs: the mode page, a physics page (*Echoes and the horizon of black holes*: why a horizon is
+result (GWTC-5.0 tests of GR, LIGO-P2600410: GW250114 p = 0.22, fitting factor ≥ 0.9955). Local only (`--jobs`), about 2 CPU-minutes per segment. In the
+Galaxy wrapper (all stages; `--jobs` takes the job's slots). Docs: the mode page, a physics page (*Echoes and the horizon of black holes*: why a horizon is
 silent, the cavity, the delay, the searches so far), glossary entries.
 
 ### Changes

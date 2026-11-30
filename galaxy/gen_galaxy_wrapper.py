@@ -50,6 +50,7 @@ BRANCHES = [
     ("continuous_waves", "continuous_waves", "", "Continuous-wave upper limits", "continuous-waves"),
     ("scalar_cloud", "scalar_cloud", "--stages prepare fit report", "Black hole in a scalar-field cloud (best fit)",
      "scalar-cloud"),
+    ("echoes", "echoes", "", "Echoes after the ringdown", "echoes"),
     ("build_unofficial_pe", "build_unofficial_pe", "", "GW170817 PE bundle from the GWTC-1 products",
      "unofficial-pe"),
     ("zenodo_releases", "zenodo_releases", "", "Zenodo release versions", "../data-sources"),
@@ -61,7 +62,9 @@ FIXED = {"plots_dir": "--plots-dir plots", "workdir": "--workdir work", "cache_d
 SKIP = {"help", "method", "stages", "settings", "keep_pe_files", "icarogw_python", "executor", "slurm_option",
         "slurm_env_setup", "slurm_assembly_option", "submit", "python", "fs_low", "fs_high", "jobs", "workers",
         "npool", "out_plot", "refresh", "refresh_catalogs"}
-SLOTS = {("scalar_cloud", "jobs"): "--jobs \"\\${GALAXY_SLOTS:-1}\"", ("lens_pairs", "workers"): "--workers \"\\${GALAXY_SLOTS:-4}\""}
+SLOTS = {("scalar_cloud", "jobs"): "--jobs \"\\${GALAXY_SLOTS:-1}\"",
+         ("echoes", "jobs"): "--jobs \"\\${GALAXY_SLOTS:-1}\"",
+         ("lens_pairs", "workers"): "--workers \"\\${GALAXY_SLOTS:-4}\""}
 # options naming input files: Galaxy data inputs (format, multiple)
 FILES = {"sensitivity_file": ("h5", False), "population_posterior": ("tabular", False), "pe_file": ("h5", False),
          "sky_map": ("fits", False), "skymap": ("fits", True), "spectral_posterior": ("tabular", False),
@@ -90,6 +93,7 @@ PARAM_LABELS = {
     "counterparts": "Messengers", "data_repo": "Data repository", "dec": "Declination of the counterpart (deg)",
     "dec_deg": "Declination (deg)", "dl_max": "Maximum luminosity distance (Mpc)",
     "dl_min": "Minimum luminosity distance (Mpc)", "event": "Event", "events": "Events",
+    "duration": "Length of the analysed segments (s)", "delay_credible": "Credible interval of the echo delay",
     "exclude": "Events left out", "far_threshold": "False-alarm-rate threshold (per year)",
     "fmax": "Maximum frequency (Hz)", "fmin": "Minimum frequency (Hz)", "force": "Rebuild the bundle",
     "fpp_threshold": "False-positive-probability threshold", "galaxies": "Galaxy catalog",
@@ -384,7 +388,8 @@ TESTS = """  <tests>
     <!-- Modes without a test, and why: rates and primordial_black_holes download the LVK search-sensitivity
          injections (~900 MB); neutron_star_eos the PE files of two events and a joint fit; spin_population the PE
          files of ~140 events and an MCMC; lens_pairs the PE files of every O4a event; scalar_cloud a PE file and a
-         fit of several minutes. -->
+         fit of several minutes; echoes a PE file, the strain of the event and of its off-source segments, and a
+         fit of each (about 2 CPU-minutes per segment). -->
     <test expect_num_outputs="4">
       <conditional name="mode">
         <param name="mode" value="catalog_statistics"/>
