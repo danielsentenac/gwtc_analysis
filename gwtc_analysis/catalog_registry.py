@@ -278,6 +278,17 @@ def products_catalog(key: str) -> str:
     return c.products_from if c and c.products_from else (key or "").strip()
 
 
+# Events of the catalogs with no sky map in the Zenodo skymap release holding their products: nothing to look up
+# there when a mirror does not have their map. GW170817 is not in the GWTC-2.1 release (binary black holes only).
+NO_RELEASE_SKYMAP = frozenset({"GW170817"})
+
+
+def has_release_skymap(event_id: str) -> bool:
+    """False for an event known to have no sky map in the skymap release of its catalog (name with or without
+    the GWOSC version suffix: GW170817-v3)."""
+    return str(event_id).split("-v")[0].strip() not in NO_RELEASE_SKYMAP
+
+
 def skymap_catalogs() -> list[str]:
     """Default catalogs with skymap releases, in time order (what ALL means for skymap searches)."""
     return [c.key for c in CATALOGS.values() if c.has_skymaps and not c.update_of]

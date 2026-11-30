@@ -63,3 +63,8 @@ def test_readme_and_docs_name_the_catalogs_of_this_version():
     for f in ("README.md", "docs/index.md"):
         assert expected in (root / f).read_text(encoding="utf-8"), f
     assert reg.catalog_name("GWTC-4") == "GWTC-4.0" and reg.latest_catalog().key == "GWTC-5"
+
+
+def test_events_without_a_release_skymap():
+    assert not reg.has_release_skymap("GW170817-v3") and not reg.has_release_skymap("GW170817")
+    assert reg.has_release_skymap("GW170814-v3") and reg.has_release_skymap("GW190425_081805-v3")

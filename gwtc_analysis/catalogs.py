@@ -510,6 +510,12 @@ def add_credible_areas(df: pd.DataFrame, catalogs: List[str], *, data_repo: str 
                 why = f"{label} failed"
             rest = m & df[column].isna()
             count(cat, label, (m & ~rest).sum())
+            # no Zenodo lookup (a whole tarball) for the events that have no map in the release
+            none = rest & ~df["event_id"].map(_reg.has_release_skymap).astype(bool)
+            if none.any():
+                print(f"[{tag}] no sky map in the {cat} release for {', '.join(df.loc[none, 'event_id'])}: "
+                      "no Zenodo lookup")
+                rest &= ~none
             if rest.any():
                 print(f"[{tag}] {int(rest.sum())} {cat} skymap(s) not on the {label}: from Zenodo")
                 tmp = gw.add_localization_area_from_zenodo(

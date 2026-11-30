@@ -25,6 +25,9 @@ silent, the cavity, the delay, the searches so far), glossary entries.
   the S3 mirror, the Galaxy history, a staged Galaxy collection), next to the PE files and the public data files.
   With `--data-repo s3` or `galaxy`, it shows how many maps the mirror served and how many came from Zenodo instead
   (so far only in the log).
+- `catalog_statistics --include-area`, `event_selection` with `--data-repo s3` or `galaxy`: no Zenodo lookup (the
+  whole skymap tarball) for an event known to have no sky map in the release (GW170817, not in the GWTC-2.1
+  skymaps); the log names it.
 
 ## 0.10.0 (2026-11-17)
 
