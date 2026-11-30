@@ -18,6 +18,13 @@ p = 0.68. Local only (`--jobs`), about 2 CPU-minutes per segment. Not in
 the Galaxy wrapper yet. Docs: the mode page, a physics page (*Echoes and the horizon of black holes*: why a horizon is
 silent, the cavity, the delay, the searches so far), glossary entries.
 
+### Changes
+
+- Reports: new table **Sky maps of this run**, the number of sky maps of each release read from each source (Zenodo,
+  the S3 mirror, the Galaxy history, a staged Galaxy collection), next to the PE files and the public data files.
+  With `--data-repo s3` or `galaxy`, it shows how many maps the mirror served and how many came from Zenodo instead
+  (so far only in the log).
+
 ## 0.10.0 (2026-11-17)
 
 ### New

@@ -38,6 +38,29 @@ def record_data_file(url: str, source: str) -> None:
     _DATA_FILES[str(url)] = source
 
 
+_SKYMAPS: dict[tuple[str, str], int] = {}     # (catalog, source) -> sky maps this run read from it
+
+
+def record_skymaps(catalog: str, source: str, n: int = 1) -> None:
+    """Record `n` sky maps of a catalog release read from `source` (Zenodo, the S3 mirror, the Galaxy history, a
+    staged Galaxy collection); n = 0 records a source that was tried and gave none."""
+    _SKYMAPS[(str(catalog), source)] = _SKYMAPS.get((str(catalog), source), 0) + int(n)
+
+
+def skymaps_html() -> str:
+    """The sky maps read by the run, by catalog and source, as an HTML table (empty when the run read none)."""
+    if not _SKYMAPS:
+        return ""
+    from html import escape
+
+    body = "\n".join(f"<tr><td>{escape(cat)}</td><td>{n}</td><td>{escape(src)}</td></tr>"
+                      for (cat, src), n in sorted(_SKYMAPS.items()))
+    return ("<h2>Sky maps of this run</h2>\n<p>Number of sky maps of each release read from each source. The maps "
+            "are those of the selected Zenodo release version whatever --data-repo: a mirror (s3, galaxy) serves "
+            "the maps it holds, the others come from Zenodo.</p>\n<table border='1' cellspacing='0' "
+            f"cellpadding='4'><tr><th>Catalog</th><th>Maps</th><th>Taken from</th></tr>\n{body}\n</table>\n")
+
+
 def data_files_html() -> str:
     """The public data files used by the run, as an HTML table (empty when it used none)."""
     if not _DATA_FILES:
@@ -78,7 +101,7 @@ def options_html() -> str:
     """The PE files and the options of the run as HTML tables (the options are left out when the run did not
     come from the command line)."""
     if not _RUN_OPTIONS:
-        return pe_files_html() + data_files_html()
+        return pe_files_html() + skymaps_html() + data_files_html()
     from html import escape
 
     def fmt(v):
@@ -92,7 +115,7 @@ def options_html() -> str:
         f"<tr><td><code>{escape(o)}</code></td><td>{'<b>' if given else ''}{escape(fmt(v))}"
         f"{'</b>' if given else ''}</td><td>{escape(fmt(d))}</td></tr>"
         for o, v, d, given in _RUN_OPTIONS["rows"])
-    return pe_files_html() + data_files_html() + (
+    return pe_files_html() + skymaps_html() + data_files_html() + (
         f"<h2>Options of this run</h2>\n<p><code>gwtc_analysis {escape(_RUN_OPTIONS['mode'])}</code>: every "
         "option with the value used; in bold, those set on the command line or in a settings file.</p>\n"
         "<table border='1' cellspacing='0' cellpadding='4'><tr><th>Option</th><th>Value</th><th>Default</th>"
