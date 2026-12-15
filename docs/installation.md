@@ -5,12 +5,12 @@ package on conda-forge and on PyPI**, as a **Docker image** and as a **Galaxy to
 
 | Distribution | Where | Install |
 |---|---|---|
-| Conda package `gwtc_analysis` | [conda-forge/gwtc_analysis](https://anaconda.org/conda-forge/gwtc_analysis) | `conda install -c conda-forge gwtc_analysis` |
-| PyPI package `gwtc_analysis` | [pypi.org/project/gwtc_analysis](https://pypi.org/project/gwtc_analysis/) | `pip install gwtc_analysis` |
-| Docker image `gwtc-tool` | [Docker Hub](https://hub.docker.com/r/danielsentenac/gwtc-tool/) | `docker pull danielsentenac/gwtc-tool` |
-| Galaxy tool `gwtc_analysis` | [usegalaxy.eu](https://usegalaxy.eu/root?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/gwtc_analysis/gwtc_analysis) | nothing to install: the tool runs from the browser on the Galaxy server |
-| Source | [GitHub](https://github.com/danielsentenac/gwtc_analysis) | `pip install -e .` |
-| Archived release (citable) | [Zenodo, DOI 10.5281/zenodo.23077807](https://doi.org/10.5281/zenodo.23077807) (all versions; the latest is opened) | download the zip of a version, unpack it, then `pip install .` in its folder |
+| Conda package `gwtc_analysis` | [conda-forge/gwtc_analysis](https://anaconda.org/conda-forge/gwtc_analysis){ target="_blank" rel="noopener" } | `conda install -c conda-forge gwtc_analysis` |
+| PyPI package `gwtc_analysis` | [pypi.org/project/gwtc_analysis](https://pypi.org/project/gwtc_analysis/){ target="_blank" rel="noopener" } | `pip install gwtc_analysis` |
+| Docker image `gwtc-tool` | [Docker Hub](https://hub.docker.com/r/danielsentenac/gwtc-tool/){ target="_blank" rel="noopener" } | `docker pull danielsentenac/gwtc-tool` |
+| Galaxy tool `gwtc_analysis` | [usegalaxy.eu](https://usegalaxy.eu/root?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/gwtc_analysis/gwtc_analysis){ target="_blank" rel="noopener" } | nothing to install: the tool runs from the browser on the Galaxy server |
+| Source | [GitHub](https://github.com/danielsentenac/gwtc_analysis){ target="_blank" rel="noopener" } | `pip install -e .` |
+| Archived release (citable) | [Zenodo, DOI 10.5281/zenodo.23077807](https://doi.org/10.5281/zenodo.23077807){ target="_blank" rel="noopener" } (all versions; the latest is opened) | download the zip of a version, unpack it, then `pip install .` in its folder |
 
 The Docker image is the recommended choice for reproducibility and for workflow systems (CI
 pipelines, computing clusters).
@@ -50,7 +50,7 @@ environment, or use the conda-forge package or the Docker image.
 
 ## From Galaxy
 
-The [Galaxy tool](https://usegalaxy.eu/root?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/gwtc_analysis/gwtc_analysis)
+The [Galaxy tool](https://usegalaxy.eu/root?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/gwtc_analysis/gwtc_analysis){ target="_blank" rel="noopener" }
 is a web interface to `gwtc_analysis`, an alternative to the command line: there is nothing to install,
 the tool runs on the Galaxy server (usegalaxy.eu) and is driven from the browser. The analysis (the mode)
 is chosen in a menu and its options are filled in a form; the help text of each field names the
