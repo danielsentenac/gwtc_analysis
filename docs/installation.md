@@ -1,13 +1,14 @@
 # Installation
 
 `gwtc_analysis` runs on Linux and macOS with Python 3.10 or later. It is distributed as a **Python
-package on conda-forge and on PyPI**, and as a **Docker image**; each release is archived on **Zenodo**:
+package on conda-forge and on PyPI**, as a **Docker image** and as a **Galaxy tool**; each release is archived on **Zenodo**:
 
 | Distribution | Where | Install |
 |---|---|---|
 | Conda package `gwtc_analysis` | [conda-forge/gwtc_analysis](https://anaconda.org/conda-forge/gwtc_analysis) | `conda install -c conda-forge gwtc_analysis` |
 | PyPI package `gwtc_analysis` | [pypi.org/project/gwtc_analysis](https://pypi.org/project/gwtc_analysis/) | `pip install gwtc_analysis` |
 | Docker image `gwtc-tool` | [Docker Hub](https://hub.docker.com/r/danielsentenac/gwtc-tool/) | `docker pull danielsentenac/gwtc-tool` |
+| Galaxy tool `gwtc_analysis` | [usegalaxy.eu](https://usegalaxy.eu/root?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/gwtc_analysis/gwtc_analysis) | nothing to install: the tool runs from the browser on the Galaxy server |
 | Source | [GitHub](https://github.com/danielsentenac/gwtc_analysis) | `pip install -e .` |
 | Archived release (citable) | [Zenodo, DOI 10.5281/zenodo.23077807](https://doi.org/10.5281/zenodo.23077807) (all versions; the latest is opened) | download the zip of a version, unpack it, then `pip install .` in its folder |
 
@@ -46,6 +47,18 @@ The PyPI package declares only the light dependencies (numpy, pandas, matplotlib
 modes that read PE files, strain and skymaps also need the gravitational-wave software stack (GWpy,
 PESummary, PyCBC, ligo.skymap, LALSuite, h5py, astropy): install it first, for instance in an IGWN conda
 environment, or use the conda-forge package or the Docker image.
+
+## From Galaxy
+
+The [Galaxy tool](https://usegalaxy.eu/root?tool_id=toolshed.g2.bx.psu.edu/repos/iuc/gwtc_analysis/gwtc_analysis)
+is a web interface to `gwtc_analysis`, an alternative to the command line: there is nothing to install,
+the tool runs on the Galaxy server (usegalaxy.eu) and is driven from the browser. The analysis (the mode)
+is chosen in a menu and its options are filled in a form; the help text of each field names the
+command-line option it sets (for instance `--catalogs`), so this documentation applies to both. **Run
+Tool** submits the job, and its outputs (reports, tables, plots) arrive in the Galaxy history, in the right
+panel, where they can be viewed, downloaded or passed to other Galaxy tools.
+
+![The gwtc_analysis tool form on usegalaxy.eu](img/galaxy_tool.png)
 
 ## From source
 
