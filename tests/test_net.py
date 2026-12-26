@@ -124,3 +124,15 @@ def test_file_lock_one_writer_at_a_time(tmp_path):
     [t.join() for t in threads]
     assert peak[0] == 1
     assert said and "waiting" in said[0]
+
+
+def test_pe_download_without_content_length(tmp_path, monkeypatch):
+    """Zenodo may send no Content-Length: the progress bar then has no total, and its truth value is an error."""
+    from gwtc_analysis import parameters_estimation as pe
+
+    r = response(200)
+    r.raw = io.BytesIO(b"x" * 3000)
+    r._content, r._content_consumed = False, False
+    monkeypatch.setattr(pe.requests, "get", lambda *a, **k: r)
+    pe._download_http_with_progress(URL, tmp_path / "f.hdf5", chunk_size=1024)
+    assert (tmp_path / "f.hdf5").read_bytes() == b"x" * 3000

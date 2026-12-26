@@ -293,8 +293,18 @@ def test_mass_model_priors_match_the_paper():
     assert (P["mmin"].minimum, P["mmin"].maximum) == (0.4, 1.4) and (P["mu_g_high"].maximum, P["deep"].maximum) == (150, 1)
     assert type(P["bottomsmooth"]).__name__ == "LogUniform" and (P["topsmooth"].minimum, P["topsmooth"].maximum) == (1e-3, 10)
     assert (P["leftdip"].minimum, P["leftdip"].maximum, P["rightdip"].minimum, P["rightdip"].maximum) == (1.5, 3, 5, 9)
-    with pytest.raises(SystemExit, match="GWTC-4.0 priors only"):
+    with pytest.raises(SystemExit, match="GWTC-4.0 and GWTC-6.0 priors only"):
         runner.priors("fullpop4", "gwtc5")
+    P6 = runner.priors("fullpop4", "gwtc6")              # GWTC-6.0 cosmology: the priors of its icarogw result file
+    assert set(P6) == set(P)
+    bounds = {k: (P6[k].minimum, P6[k].maximum) for k in P6 if k != "Om0"}
+    assert bounds == dict(
+        H0=(10, 200), alpha_1=(-1, 7), alpha_2=(-1, 6), beta_bottom=(-1, 5), beta_top=(0, 6), mmin=(1, 1.4),
+        mmax=(50, 300), bottomsmooth=(0.01, 1), topsmooth=(1e-3, 10), mu_g_low=(6, 12), sigma_g_low=(0.4, 5),
+        mu_g_high=(15, 35), sigma_g_high=(0.4, 20), lambda_g=(0, 1), lambda_g_low=(0, 1), leftdip=(1.5, 3),
+        rightdip=(5, 7), leftdipsmooth=(0.01, 2), rightdipsmooth=(0.01, 2), deep=(0, 1), gamma=(0, 12), kappa=(0, 6),
+        zp=(0, 4))
+    assert runner.priors("mltp", "gwtc6")["sigma_g_high"].maximum == 15     # not in the paper: as GWTC-5.0
 
 
 def test_report_compares_with_the_published_value_of_its_model(tmp_path):
@@ -393,9 +403,9 @@ def test_injections_and_events_restricted_to_runs(tmp_path, fake_gwosc):
     semi = a["time_geocenter"] < 1.2e9
     assert len(o2["prior"]) == int((a["semianalytic_observed_phase_maximized_snr_net"][semi] > 10).sum())
     assert list(hc.select_h0_events("gwtc4", 0.25, 3.0, [], runs=["O4a"])["run"]) == ["O4a", "O4a"]
-    assert hc.catalog_runs(["GWTC-5", "GWTC-1"]) == ("O1", "O2", "O4b") and len(hc.catalog_runs(["ALL"])) == 6
+    assert hc.catalog_runs(["GWTC-5", "GWTC-1"]) == ("O1", "O2", "O4b") and len(hc.catalog_runs(["ALL"])) == 7
     with pytest.raises(ValueError, match="Unknown catalog"):
-        hc.catalog_runs(["GWTC-6"])
+        hc.catalog_runs(["GWTC-7"])
 
 
 def test_event_far_threshold_is_inclusive(monkeypatch):

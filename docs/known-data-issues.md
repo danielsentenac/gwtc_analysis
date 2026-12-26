@@ -44,6 +44,21 @@ sibling GW200115 is there. The `rates`, `hubble_constant` and `spin_population` 
 select events by false-alarm rate, as the LVK population analyses do [\[12\]](references.md#ref-12) [\[13\]](references.md#ref-13). (The `hubble_constant` mode then
 leaves GW200105 out, as the GWTC-4.0 cosmology analysis [\[29\]](references.md#ref-29) does, because it is an NSBH.)
 
+## GW250210_123213: a vetoed candidate in the event list
+
+The GWOSC list `GWTC-6.0` has 101 candidates, but one of them, GW250210_123213 (SNR 34, FAR 0.94 per year), was
+vetoed during event validation: GWOSC keeps it "for completeness" ([GWTC-6.0
+documentation](https://gwosc.org/GWTC-6.0/)), with no flag in the event API. It has no masses, no PE file and no
+skymap, so every mode that needs one of these leaves it out; `rates` lists it among the candidates below 1 per year
+without masses, which are not counted in any rate.
+
+## Sampler in the GWTC-6.0 labels
+
+GWTC-6.0 adds the sampler to the names of the analyses: `C00:IMRPhenomXPHM-SpinTaylor:Bilby`,
+`C00:SEOBNRv5PHM:RIFT`, `C00:SEOBNRv5PHM:DINGO`, and `C00_IMRPhenomXPHM_SpinTaylor_Bilby` in the skymap names. A name
+without a sampler (`--skymap-label IMRPhenomXPHM-SpinTaylor`) means the Bilby analysis; the RIFT and DINGO ones are
+chosen by their full label.
+
 ## Rounded false-alarm rates
 
 The GWOSC event lists give, for each event, its lowest false-alarm rate over the search pipelines (checked

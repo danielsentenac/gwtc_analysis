@@ -978,7 +978,7 @@ def build_parser() -> argparse.ArgumentParser:
                        help="With --counterparts: download the external catalogs again (otherwise weekly).")
     p_sky.add_argument("--prob", type=_probability, default=0.9, help="Credible-level threshold (above 0, at most 1). Common values: 0.9, 0.5, 0.95.")
     p_sky.add_argument("--skymap-label", default="Mixed", help="Analysis whose skymap is used, one per event (default: Mixed; without one, Mixed, then "
-                       "IMRPhenomXPHM_SpinTaylor, the GWTC-5.0 case, then the other waveforms in a fixed order). "
+                       "IMRPhenomXPHM_SpinTaylor, the GWTC-5.0 and GWTC-6.0 case, then the other waveforms in a fixed order). "
                        "'any': every map of every event; with --counterparts, one map per event, as Mixed.")
     p_sky.add_argument("--out-events", default="search_skymaps.tsv", help="Output TSV file (default: search_skymaps.tsv).")
     p_sky.add_argument("--out-report", default="search_skymaps.html", help="Optional output HTML report path for hits.")

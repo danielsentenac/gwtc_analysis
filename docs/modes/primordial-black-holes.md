@@ -126,7 +126,7 @@ to 150 M☉). The mass density per ln m, m ψ/⟨m⟩, is a log-normal of the sa
 
 ## Results
 
-With the defaults (`gwtc5` injections, 259 events with FAR ≤ 1/yr):
+With `--sensitivity-release gwtc5` (259 events with FAR ≤ 1/yr; the default was `gwtc5` before GWTC-6.0):
 
 ![Upper limits on f_PBH](../img/modes/pbh_limits.png)
 
@@ -277,7 +277,7 @@ missing three-body channel and 90 % against 95 %. The ~10⁻⁵ level of their F
 | `--attribute` | `window` | which observed events may be primordial: those with their chirp mass in the window, or none | `none` for the limit if all the events are astrophysical |
 | **Data** | | | |
 | `--far-threshold` | 1 | FAR threshold [1/yr] for the found injections and the events | as in `rates` |
-| `--sensitivity-release` | `gwtc5` | the LVK search-sensitivity injections of the catalog part, as in `rates` | `gwtc4` for O3 + O4a only |
+| `--sensitivity-release` | `gwtc6` | the LVK search-sensitivity injections of the catalog part, as in `rates` | `gwtc5` for the results of this page, `gwtc4` for O3 + O4a only |
 | `--sensitivity-file` | — | a local injection file instead of the release | offline runs |
 | `--data-repo` | `zenodo` | where the injections and the sub-solar release are downloaded from: zenodo, s3 (the MinIO mirror) or galaxy | `s3` for faster downloads |
 | **Outputs** | | | |

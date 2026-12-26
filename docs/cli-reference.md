@@ -9,7 +9,7 @@ Every option of every mode, generated from `gwtc_analysis/cli.py` by
 | Option | Default | Description |
 |---|---:|---|
 | `-h, --help` | `` | show this help message and exit |
-| `--catalogs` | `` | Catalog keys, space-separated (e.g. GWTC-1 GWTC-2.1 GWTC-3 GWTC-4 GWTC-4.1 GWTC-5). ALL takes them all except the updates (GWTC-4.1, update of GWTC-4), which are used only when named. |
+| `--catalogs` | `` | Catalog keys, space-separated (e.g. GWTC-1 GWTC-2.1 GWTC-3 GWTC-4 GWTC-4.1 GWTC-5 GWTC-6). ALL takes them all except the updates (GWTC-4.1, update of GWTC-4), which are used only when named. |
 | `--out-events` | `catalogs_statistics.tsv` | Output TSV path (per-event table). |
 | `--out-report` | `catalogs_statistics.html` | Output HTML report path. |
 | `--include-detectors` | `False` | Include detector network via GWOSC v2 calls. |
@@ -28,13 +28,13 @@ Every option of every mode, generated from `gwtc_analysis/cli.py` by
 | `--out-events` | `merger_rates_events.tsv` | Output TSV of the events counted. |
 | `--out-report` | `merger_rates.html` | Output HTML report path. |
 | `--plots-dir` | `rates_plots` | Directory for plots (default: rates_plots). |
-| `--sensitivity-release` | `gwtc5` | LVK search-sensitivity release retrieved automatically from Zenodo: gwtc5 = GWTC-5.0 cumulative, real O3 + O4a + O4b injections (~900 MB); gwtc4 = GWTC-4.0 cumulative, real O3 + O4a injections (~400 MB). |
+| `--sensitivity-release` | `gwtc6` | LVK search-sensitivity release retrieved automatically from Zenodo: gwtc6 = GWTC-6.0 cumulative, real O3 + O4a + O4b + O4c injections (~1.2 GB); gwtc5 = GWTC-5.0 cumulative, real O3 + O4a + O4b injections (~900 MB); gwtc4 = GWTC-4.0 cumulative, real O3 + O4a injections (~400 MB). |
 | `--sensitivity-file` | `` | Local LVK injection HDF file to use instead of --sensitivity-release. |
 | `--far-threshold` | `1.0` | FAR threshold [1/yr] for both injections and events. |
 | `--ns-max-mass` | `2.5` | Maximum neutron-star mass [Msun] separating NS from BH. |
 | `--bbh-kappa` | `2.9` | BBH rate evolution R ∝ (1+z)^kappa. |
 | `--bbh-z-ref` | `0.2` | Redshift at which the evolving BBH rate is reported. |
-| `--catalogs` | `` | Catalog keys (GWTC-1 GWTC-2.1 GWTC-3 GWTC-4 GWTC-4.1 GWTC-5, or ALL): events and injections are restricted to their observing runs (GWTC-1: O1-O2, GWTC-2.1: O3a, GWTC-3: O3b, GWTC-4: O4a, GWTC-4.1: O4a, GWTC-5: O4b). Default: the runs of the real-injection mixture (O3 onward). |
+| `--catalogs` | `` | Catalog keys (GWTC-1 GWTC-2.1 GWTC-3 GWTC-4 GWTC-4.1 GWTC-5 GWTC-6, or ALL): events and injections are restricted to their observing runs (GWTC-1: O1-O2, GWTC-2.1: O3a, GWTC-3: O3b, GWTC-4: O4a, GWTC-4.1: O4a, GWTC-5: O4b, GWTC-6: O4c). Default: the runs of the real-injection mixture (O3 onward). |
 | `--snr-threshold` | `10.0` | Network SNR threshold for the semi-analytic O1+O2 injections (with GWTC-1). |
 | `--mass-model` | `plp` | Mass model: plp = Power Law + Peak (GWTC-3 values unless --population-posterior); mltp = Multi Peak, two peaks near 10 and 35 Msun (needs --population-posterior); fullpop4 = FullPop-4.0, all compact binaries in one distribution, split into BNS, NSBH and BBH (GWTC-4.0 medians unless --population-posterior). |
 | `--population-posterior` | `` | Samples of the population: a hubble_constant work directory of the same --mass-model, or its posterior TSV file. The BBH rate (with fullpop4, all the rates) is then computed over them. |
@@ -51,8 +51,8 @@ Every option of every mode, generated from `gwtc_analysis/cli.py` by
 | `--workdir` | `` | Work directory (inputs, runs, posterior); default hubble_constant_<method>. |
 | `--out-report` | `` | Output HTML report path; default hubble_constant_<method>.html. |
 | `--out-summary` | `` | Output TSV of the posterior summary; default hubble_constant_<method>.tsv. |
-| `--sensitivity-release` | `gwtc4` | LVK search-sensitivity release (and matching catalogs and runs): gwtc4 = GWTC-4.0 cumulative, semi-analytic O1+O2 + real O3+O4a injections; gwtc5 = GWTC-5.0 cumulative, semi-analytic O1+O2 + real O3+O4a+O4b injections. |
-| `--catalogs` | `` | Catalog keys (GWTC-1 GWTC-2.1 GWTC-3 GWTC-4 GWTC-4.1 GWTC-5, or ALL): events and injections are restricted to their observing runs. Default: all the runs of --sensitivity-release (gwtc4: O1-O4a; gwtc5: O1-O4b; gwtc4: the published analysis). |
+| `--sensitivity-release` | `gwtc4` | LVK search-sensitivity release (and matching catalogs and runs): gwtc4 = GWTC-4.0 cumulative, semi-analytic O1+O2 + real O3+O4a injections; gwtc5 = GWTC-5.0 cumulative, semi-analytic O1+O2 + real O3+O4a+O4b injections; gwtc6 = GWTC-6.0 cumulative, semi-analytic O1+O2 + real O3+O4a+O4b+O4c injections. |
+| `--catalogs` | `` | Catalog keys (GWTC-1 GWTC-2.1 GWTC-3 GWTC-4 GWTC-4.1 GWTC-5 GWTC-6, or ALL): events and injections are restricted to their observing runs. Default: all the runs of --sensitivity-release (gwtc4: O1-O4a; gwtc5: O1-O4b; gwtc6: O1-O4c; gwtc4: the published analysis). |
 | `--sensitivity-file` | `` | Local LVK injection mixture file (semi-analytic O1+O2 + real) instead of the release's. |
 | `--far-threshold` | `0.25` | FAR threshold [1/yr] for the events and the real injections. |
 | `--snr-threshold` | `10.0` | Network SNR threshold for the semi-analytic O1+O2 injections. |
@@ -264,7 +264,7 @@ Every option of every mode, generated from `gwtc_analysis/cli.py` by
 | `--lognormal-masses` | `` | Peak masses m_c [Msun] of the log-normal mass functions (default: 24 values from 0.3 to 150). |
 | `--no-extended` | `True` | Leave out the unequal masses: the map F_PBH(m1, m2) and the log-normal limits. |
 | `--far-threshold` | `1.0` | FAR threshold [1/yr] for injections and events. |
-| `--sensitivity-release` | `gwtc5` | LVK search-sensitivity release of the catalog part, as in the rates mode. |
+| `--sensitivity-release` | `gwtc6` | LVK search-sensitivity release of the catalog part, as in the rates mode. |
 | `--sensitivity-file` | `` | Local LVK injection HDF file instead of the release. |
 | `--out-limits` | `pbh_limits.tsv` | Output TSV of the limits per mass; the unequal-mass tables go next to it (<name>.map.tsv, <name>.lognormal.tsv). |
 | `--out-report` | `pbh_limits.html` | Output HTML report path. |
@@ -313,7 +313,7 @@ Every option of every mode, generated from `gwtc_analysis/cli.py` by
 | Option | Default | Description |
 |---|---:|---|
 | `-h, --help` | `` | show this help message and exit |
-| `--catalogs` | `['GWTC-4']` | Catalogs whose events are paired: GWTC-1 GWTC-2.1 GWTC-3 GWTC-4 GWTC-4.1 GWTC-5, or ALL (GWTC-4.1, update of GWTC-4). Default: GWTC-4, the O4a events of the LVK GWTC-4.0 lensing search. |
+| `--catalogs` | `['GWTC-4']` | Catalogs whose events are paired: GWTC-1 GWTC-2.1 GWTC-3 GWTC-4 GWTC-4.1 GWTC-5 GWTC-6, or ALL (GWTC-4.1, update of GWTC-4). Default: GWTC-4, the O4a events of the LVK GWTC-4.0 lensing search. |
 | `--far-threshold` | `1.0` | Events with a FAR at most this (per year). |
 | `--min-mass` | `3.0` | Both source-frame masses above it (BBH). |
 | `--exclude` | `[]` | Events left out (full or common names). |
@@ -333,7 +333,7 @@ Every option of every mode, generated from `gwtc_analysis/cli.py` by
 | Option | Default | Description |
 |---|---:|---|
 | `-h, --help` | `` | show this help message and exit |
-| `--catalogs` | `` | Catalog keys, space-separated (e.g. GWTC-1 GWTC-2.1 GWTC-3 GWTC-4 GWTC-4.1 GWTC-5). ALL takes them all except the updates (GWTC-4.1, update of GWTC-4), which are used only when named. |
+| `--catalogs` | `` | Catalog keys, space-separated (e.g. GWTC-1 GWTC-2.1 GWTC-3 GWTC-4 GWTC-4.1 GWTC-5 GWTC-6). ALL takes them all except the updates (GWTC-4.1, update of GWTC-4), which are used only when named. |
 | `--out-selection` | `event_selection.tsv` | Output TSV path for the selected events. |
 | `--m1-min` | `` | Minimum primary mass (source frame). |
 | `--m1-max` | `` | Maximum primary mass (source frame). |
@@ -348,7 +348,7 @@ Every option of every mode, generated from `gwtc_analysis/cli.py` by
 | `--snr-min` | `` | Minimum network matched-filter SNR. |
 | `--p-astro-min` | `` | Minimum probability of astrophysical origin p_astro (GWOSC: the pipeline ranking the event best). |
 | `--far-max` | `` | Maximum false-alarm rate, per year (GWOSC: the pipeline ranking the event best). |
-| `--runs` | `` | Observing runs of the events, from their GPS time: O1 O2 O3a O3b O4a O4b. |
+| `--runs` | `` | Observing runs of the events, from their GPS time: O1 O2 O3a O3b O4a O4b O4c. |
 | `--preset` | `` | Class of sources (the cuts apply on top): neutron-stars (a component below --ns-max-mass), mass-gap (a component in --mass-gap), hierarchical (primary above --pisn-gap-min, or chi_eff < 0 at 90%: earlier-generation black holes). |
 | `--ns-max-mass` | `3.0` | Maximum neutron-star mass (M_sun). |
 | `--mass-gap` | `[3.0, 5.0]` | Lower mass gap between neutron stars and black holes (M_sun). |
@@ -366,7 +366,7 @@ Every option of every mode, generated from `gwtc_analysis/cli.py` by
 | Option | Default | Description |
 |---|---:|---|
 | `-h, --help` | `` | show this help message and exit |
-| `--catalogs` | `[]` | Catalog keys, space-separated (e.g. GWTC-1 GWTC-2.1 GWTC-3 GWTC-4 GWTC-4.1 GWTC-5). ALL takes them all except the updates (GWTC-4.1, update of GWTC-4), which are used only when named. |
+| `--catalogs` | `[]` | Catalog keys, space-separated (e.g. GWTC-1 GWTC-2.1 GWTC-3 GWTC-4 GWTC-4.1 GWTC-5 GWTC-6). ALL takes them all except the updates (GWTC-4.1, update of GWTC-4), which are used only when named. |
 | `--ra-deg` | `` | Right ascension (deg); not with --counterparts. |
 | `--dec-deg` | `` | Declination (deg); not with --counterparts. |
 | `--counterparts` | `` | Search the GRB and/or neutrino coincidences of each GW map instead of a position. |
@@ -376,7 +376,7 @@ Every option of every mode, generated from `gwtc_analysis/cli.py` by
 | `--skymap` | `[]` | With --counterparts: GW sky map files (FITS) to search, e.g. a GraceDB alert map. |
 | `--refresh-catalogs` | `False` | With --counterparts: download the external catalogs again (otherwise weekly). |
 | `--prob` | `0.9` | Credible-level threshold (above 0, at most 1). Common values: 0.9, 0.5, 0.95. |
-| `--skymap-label` | `Mixed` | Analysis whose skymap is used, one per event (default: Mixed; without one, Mixed, then IMRPhenomXPHM_SpinTaylor, the GWTC-5.0 case, then the other waveforms in a fixed order). 'any': every map of every event; with --counterparts, one map per event, as Mixed. |
+| `--skymap-label` | `Mixed` | Analysis whose skymap is used, one per event (default: Mixed; without one, Mixed, then IMRPhenomXPHM_SpinTaylor, the GWTC-5.0 and GWTC-6.0 case, then the other waveforms in a fixed order). 'any': every map of every event; with --counterparts, one map per event, as Mixed. |
 | `--out-events` | `search_skymaps.tsv` | Output TSV file (default: search_skymaps.tsv). |
 | `--out-report` | `search_skymaps.html` | Optional output HTML report path for hits. |
 | `--plots-dir` | `sky_plots` | Directory for hit plots (default: sky_plots). |

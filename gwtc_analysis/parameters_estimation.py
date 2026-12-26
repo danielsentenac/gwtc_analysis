@@ -11,7 +11,7 @@ Supported data repositories (data_repo):
   - "s3"     : MinIO bucket "gwtc"
   - "zenodo" : public Zenodo PEDataRelease records
   - "galaxy" : PE files staged by Galaxy collections under ./galaxy_inputs
-              (expected collection directories: GWTC-2.1-PE, GWTC-3-PE, GWTC-4-PE, GWTC-5-PE).
+              (expected collection directories: GWTC-2.1-PE, GWTC-3-PE, GWTC-4-PE, GWTC-5-PE, GWTC-6-PE).
               If no staged file is found, falls back to downloading from the public
               usegalaxy.org published history over HTTP (anonymous, no API key).
   - "local"  : look for PEDataRelease file in plots_dir (kept for dev/debug)
@@ -109,10 +109,10 @@ def _download_http_with_progress(
                         continue
                     f.write(chunk)
                     got += len(chunk)
-                    if pbar:
+                    if pbar is not None:
                         pbar.update(len(chunk))
         finally:
-            if pbar:
+            if pbar is not None:
                 pbar.close()
         encoded = r.headers.get("Content-Encoding", "identity").lower() not in ("", "identity")
         if total_size is not None and not encoded and got != total_size:    # decoded sizes differ from the header
@@ -569,7 +569,7 @@ def _download_s3_with_progress(
                     break
                 f.write(chunk)
                 got += len(chunk)
-                if pbar:
+                if pbar is not None:
                     pbar.update(len(chunk))
         if total_size is not None and got != total_size:
             tmp.unlink(missing_ok=True)
@@ -581,7 +581,7 @@ def _download_s3_with_progress(
             resp.release_conn()
         except Exception:
             pass
-        if pbar:
+        if pbar is not None:
             pbar.close()
 
 
@@ -880,6 +880,7 @@ def _guess_galaxy_pe_dirs(catalog: str | None) -> list[Path]:
       - GWTC-3-PE
       - GWTC-4-PE
       - GWTC-5-PE
+      - GWTC-6-PE
     """
     base = Path("galaxy_inputs")
     if not base.exists():

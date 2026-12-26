@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+### New catalog: GWTC-6.0 (O4c)
+
+- `GWTC-6`: the 101 candidates of the O4c run (28 January to 18 November 2025), PE files and skymaps from Zenodo
+  24406113. Part of `ALL` and of the default event lists. The vetoed candidate GW250210_123213, kept in the GWOSC
+  list, has no masses and enters no rate (*Known issues in the public releases*).
+- Sensitivity release `gwtc6` (Zenodo 22286569, O1 to O4c), now the default of `rates` and of the modes that take its
+  injections (`primordial_black_holes`): O3–O4c, BBH 24 [22, 27] Gpc⁻³ yr⁻¹ at z = 0.2 from 315 candidates. The earlier
+  results: `--sensitivity-release gwtc5`. `hubble_constant` keeps `gwtc4` by default.
+- `hubble_constant --sensitivity-release gwtc6`: the FullPop-4.0 priors of the GWTC-6.0 cosmology paper
+  (arXiv:2612.23218), and its spectral-siren value in the report, 68.7 (+12.2 / −12.1). Not validated by a run yet.
+- Skymaps: the GWTC-6.0 names carry the sampler (`C00_IMRPhenomXPHM_SpinTaylor_Bilby`); the requested label, `Mixed`
+  and the fallback order are found in them. `C00:SEOBNRv5PHM:RIFT` and `:DINGO` select the maps of these samplers.
+- Docs: tables, references 145 to 149, mass-distribution figures with GWTC-6.0.
+
+### Fixes
+
+- `parameters_estimation`: a PE file sent by Zenodo without its size (no Content-Length) stopped the download with
+  "bool() undefined when iterable == total == None".
+
 ### New mode: `echoes`
 
 Echoes after the ringdown of a binary black hole, with the template of Abedi, Dykaar and Afshordi

@@ -37,13 +37,13 @@ fig.patch.set_facecolor(SURFACE)
 ax.set_facecolor(SURFACE)
 ok = np.isfinite(h["rate"]) & (h["rate"] > 0)
 ax.bar(centers[ok], h["rate"][ok], width=(h["m1_hi"] - h["m1_lo"])[ok] * 0.9, color=BARS, linewidth=0, zorder=2,
-       label="Events ÷ ⟨VT⟩ (GWTC-1 to GWTC-5.0)")
+       label="Events ÷ ⟨VT⟩ (GWTC-1 to GWTC-6.0)")
 ax.errorbar(centers[ok], h["rate"][ok], yerr=[(h["rate"] - h["rate_lo90"])[ok], (h["rate_hi90"] - h["rate"])[ok]],
             fmt="none", ecolor="#9a9891", elinewidth=1, zorder=2)
 for key, name, color, style in MODELS:
     curve = f[f"{key}_medpar"]
-    scale = hist_rate / np.trapezoid(curve[win], lnm[win])
-    lo, hi = (hist_rate / np.trapezoid(f[f"{key}_median"][win], lnm[win]) * f[f"{key}_{s}"] for s in ("lo90", "hi90"))
+    scale = hist_rate / getattr(np, "trapezoid", getattr(np, "trapz", None))(curve[win], lnm[win])
+    lo, hi = (hist_rate / getattr(np, "trapezoid", getattr(np, "trapz", None))(f[f"{key}_median"][win], lnm[win]) * f[f"{key}_{s}"] for s in ("lo90", "hi90"))
     ax.fill_between(m1, np.maximum(lo, 1e-6), np.maximum(hi, 1e-6), color=color, alpha=0.12, linewidth=0, zorder=3)
     pos = curve > 0
     ax.plot(m1[pos], scale * curve[pos], color=color, lw=2, ls=style, zorder=4, label=f"{name} fit, with its 90% band")

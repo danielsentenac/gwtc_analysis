@@ -163,6 +163,7 @@ spin priors of neutron-star analyses (spins up to large values, or limited to th
 | GWTC-2.1, GWTC-3 (O3, 2021) | IMRPhenomXPHM and SEOBNRv4PHM, combined as Mixed; IMRPhenomNSBH and SEOBNRv4_ROM_NRTidalv2_NSBH for the neutron-star–black-hole events | faster, more accurate precessing models for ~90 events |
 | GWTC-4.0 (O4a, 2025) | IMRPhenomXPHM-SpinTaylor and SEOBNRv5PHM for the binary black holes (and Mixed); NRSur7dq4 for 44, IMRPhenomXO4a for 28; IMRPhenomNSBH and IMRPhenomPv2_NRTidalv2 for neutron-star events | louder signals need better precession; the heaviest need surrogates |
 | GWTC-5.0 (O4b, 2026) | IMRPhenomXPHM-SpinTaylor, IMRPhenomXPNR and SEOBNRv5PHM for the binary black holes; NRSur7dq4 for 53 | precession tuned to numerical relativity; several models per event to measure the systematics |
+| GWTC-6.0 (O4c, 2026) | IMRPhenomXPHM-SpinTaylor, IMRPhenomXPNR and SEOBNRv5PHM for the binary black holes; NRSur7dq4 for 30; SEOBNRv5PHM sampled with RIFT (66 events) and DINGO (41) besides Bilby | the same waveform with several samplers, to measure the systematics of the sampling |
 
 The O4 rows are counted from the public PE files of the two releases; the earlier ones are the models of the
 catalog papers.
@@ -202,7 +203,7 @@ result is the label it reads:
 |---|---|---|
 | [catalog_statistics](../modes/catalog-statistics.md), [event_selection](../modes/event-selection.md) | the GWOSC catalog values (the medians the catalog publishes) | — |
 | [parameters_estimation](../modes/parameters-estimation.md) | `Mixed` for the posteriors; the strain overlay is synthesized with the waveform engine of the label | `--pe-label`, `--waveform-engine`; the report compares the multipole and precession SNRs of all the labels |
-| [search_skymaps](../modes/search-skymaps.md) | the `Mixed` skymap, else IMRPhenomXPHM-SpinTaylor (GWTC-5.0 has no `Mixed` maps) | `--skymap-label` |
+| [search_skymaps](../modes/search-skymaps.md) | the `Mixed` skymap, else IMRPhenomXPHM-SpinTaylor (GWTC-5.0 has no `Mixed` maps, GWTC-6.0 one) | `--skymap-label` |
 | [hubble_constant](../modes/hubble-constant.md), [spin_population](../modes/spin-population.md) | one model per event, as the LVK cosmology analyses: IMRPhenomXPHM-SpinTaylor (O4), IMRPhenomXPHM (O1–O3) | — |
 | [hubble_constant --method bright](../modes/hubble-constant-bright.md), [counterpart](../modes/counterpart.md), [neutron_star_eos](../modes/neutron-star-eos.md) | IMRPhenomPv2_NRTidal, low-spin prior (high spin also reported) | `--pe-label` (bright, counterpart), `--spin-prior` (neutron_star_eos) |
 | [area_law](../modes/area-law.md) | the LVK release: NRSur7dq4 on data truncated before the peak for the initial areas, ringdown quasinormal-mode fits for the remnant | — |

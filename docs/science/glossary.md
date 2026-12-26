@@ -16,7 +16,7 @@ is grouped by theme.
 | **GWTC** | Gravitational-Wave Transient Catalog: GWTC-1, -2.1, -3, -4.0, -5.0, and the update GWTC-4.1 |
 | **GWOSC** | Gravitational Wave Open Science Center, the public GW data portal: strain, event lists and their parameters |
 | **Confident / marginal lists** | GWOSC event lists. A confident list holds the candidates with p_astro ≥ 0.5; a marginal list (e.g. `GWTC-3-marginal`) less significant candidates, some of which the LVK population and cosmology analyses still use |
-| **O1, O2, O3a, O3b, O4a, O4b** | Observing runs, 2015–2025; O3 and O4 are split in halves |
+| **O1, O2, O3a, O3b, O4a, O4b, O4c** | Observing runs, 2015–2025; O3 is split in two parts, O4 in three |
 | **ER15** | Engineering run 15, just before O4a |
 | **GPS time** | Seconds since 6 January 1980, the time stamp of GW data and events (GW170817: 1187008882.43) |
 | **Superevent, GraceDB** | GraceDB is the LVK database of low-latency candidates and their alerts; a superevent is a candidate there, named like S231113bw, before it gets its catalog name GWyymmdd_hhmmss |

@@ -16,6 +16,7 @@ from the event API of the [Gravitational Wave Open Science Center](https://gwosc
 | `GWTC-4` | `GWTC-4.0` | O4a (128), plus GW230518 from the engineering run ER15 | 129 | [Zenodo 17602505](https://zenodo.org/records/17602505) |
 | `GWTC-4.1` | `GWTC-4.1` | O4a (138), plus GW230517 and GW230518 from ER15: GWTC-4.0 re-analysed, with 11 new events | 140 | [Zenodo 20275769](https://zenodo.org/records/20275769) |
 | `GWTC-5` | `GWTC-5.0` | O4b (156), plus 5 events of 6–8 April 2024, just before the start of O4b | 161 | [Zenodo 20348005](https://zenodo.org/records/20348005) (part 1, with the skymaps) and [20348006](https://zenodo.org/records/20348006) (part 2) |
+| `GWTC-6` | `GWTC-6.0` | O4c (101, one of them vetoed: [GW250210_123213](known-data-issues.md#gw250210_123213-a-vetoed-candidate-in-the-event-list)); PE files and skymaps for the 68 events with masses | 101 | [Zenodo 24406113](https://zenodo.org/records/24406113) |
 
 `GWTC-4.1` is an **update** of GWTC-4.0: the same O4a data re-analysed, with the 129 events of
 GWTC-4.0 and 11 new ones. It is used only when named (`--catalogs GWTC-4.1`), in place of `GWTC-4` for
@@ -42,6 +43,7 @@ the periods covered by the injections or by the run dates.
 | O3b | 2019-11-01 | 2020-03-27 |
 | O4a | 2023-05-24 | 2024-01-16 |
 | O4b | 2024-04-10 | 2025-01-28 |
+| O4c | 2025-01-28 (when O4b ends) | 2025-11-18 |
 
 These are the GWOSC run boundaries used by the `hubble_constant` event selection.
 
@@ -162,8 +164,8 @@ mirror holds it, else from its public source. The modes that read these files al
 
 | Files | Modes | Source |
 |---|---|---|
-| Search-sensitivity injections, `real` mixtures (`gwtc4` ~400 MB, `gwtc5` ~890 MB) | `rates` | Zenodo [16740128](https://zenodo.org/records/16740128), [19500052](https://zenodo.org/records/19500052) |
-| Search-sensitivity injections, `semi` mixtures (~620 MB, ~1.1 GB) | `hubble_constant` (all methods), `spin_population` | the same records |
+| Search-sensitivity injections, `real` mixtures (`gwtc4` ~400 MB, `gwtc5` ~890 MB, `gwtc6` ~1.2 GB) | `rates` | Zenodo [16740128](https://zenodo.org/records/16740128), [19500052](https://zenodo.org/records/19500052), [22286569](https://zenodo.org/records/22286569) |
+| Search-sensitivity injections, `semi` mixtures (~620 MB, ~1.1 GB, ~1.4 GB) | `hubble_constant` (all methods), `spin_population` | the same records |
 | GW250114 data release, and `posterior_samples_NRSur7dq4.h5` (`--with-imr`) | `area_law` | Zenodo [16877102](https://zenodo.org/records/16877102) |
 | `posterior_samples_PhenomXPHM.h5` of GW250114 (27 MB) | `echoes` | the same record |
 | Residual test of the GWTC-5.0 tests of general relativity, `RES.tar.gz` (89 kB) | `echoes` (report) | LIGO DCC [P2600410](https://dcc.ligo.org/LIGO-P2600410/public) |
@@ -186,6 +188,7 @@ from the latest version of their Zenodo record and cached:
 |---|---|---|---|
 | `gwtc4` | [Zenodo 16740128](https://zenodo.org/records/16740128) | `mixture-real_o3_o4a-cartesian_spins_*.hdf` (~400 MB) | `mixture-semi_o1_o2-real_o3_o4a-cartesian_spins_*.hdf` |
 | `gwtc5` | [Zenodo 19500052](https://zenodo.org/records/19500052) | `mixture-real_o3_o4a_o4b-cartesian_spins_*-clipped.hdf` (~900 MB) | `mixture-semi_o1_o2-real_o3_o4a_o4b-cartesian_spins_*-clipped.hdf` |
+| `gwtc6` | [Zenodo 22286569](https://zenodo.org/records/22286569) | `mixture-real_o3_o4a_o4bc-cartesian_spins_*.hdf` (~1.2 GB) | `mixture-semi_o1_o2-real_o3_o4a_o4bc-cartesian_spins_*.hdf` (~1.4 GB) |
 
 The *real* mixtures cover O3 onward, with signals injected in the real data. The *semi* mixtures add
 semi-analytic O1+O2 injections (detection from the SNR computed on the noise spectra of the time),
@@ -203,7 +206,7 @@ All the catalogs, observing runs and sensitivity releases are described in one m
 `gwtc_analysis/catalog_registry.py`; every other table of the package (catalog keys, GWOSC list names,
 Zenodo records, S3 prefixes, run mappings, the `ALL` expansions, the releases of `rates` and
 `hubble_constant`, the help texts) is derived from it. When the LVK publishes a new catalog (for
-instance the one of the O4c run):
+instance the one of an O5 run):
 
 0. **`check_catalogs`** compares what GWOSC and Zenodo publish with the registry:
 

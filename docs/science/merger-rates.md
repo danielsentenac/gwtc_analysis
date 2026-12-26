@@ -56,9 +56,10 @@ what is seen far away comes from the higher rate there, and the local rate is lo
 | Release | Candidates | BNS | NSBH | BBH at z = 0.2 | BBH, constant |
 |---|---|---|---|---|---|
 | `gwtc5` (O3–O4b, 2.59 yr) | 259 | 26 [3.9, 87] | 33 [13, 67] | 25.2 [22.7, 27.9] | 41.5 [37.3, 46.0] |
+| `gwtc6` (O3–O4c, 3.33 yr) | 327 | 20.8 [3.1, 68.5] | 26 [10.4, 52.8] | 24.3 [22.1, 26.6] | 40.4 [36.8, 44.3] |
 
-Rates in Gpc⁻³ yr⁻¹, median [90%], from 1 BNS (GW190425), 4 NSBH and 248 BBH candidates with FAR
-below 1 per year (the other 6 of the 259 candidates have no published masses and are not classified). GW170817 is not counted: it is in O2, before the injection periods.
+Rates in Gpc⁻³ yr⁻¹, median [90%]; `gwtc5`: from 1 BNS (GW190425), 4 NSBH and 248 BBH candidates with FAR
+below 1 per year (the other 6 of the 259 candidates have no published masses and are not classified); `gwtc6` adds 67 BBHs and no neutron-star binary. GW170817 is not counted: it is in O2, before the injection periods.
 
 A rate depends on the population model through ⟨VT⟩, so it is compared with the LVK model closest to it
 ([rates](../modes/rates.md#comparison-with-the-lvk-model-by-model)), not with the headline LVK intervals, which are

@@ -614,7 +614,7 @@ GWTC analysis
 =============
 
 This tool runs **gwtc_analysis** on the public data of the LIGO-Virgo-KAGRA Gravitational-Wave Transient
-Catalogs (GWTC-1 to GWTC-5.0): event lists from GWOSC, parameter-estimation files and skymaps from the Zenodo
+Catalogs (GWTC-1 to GWTC-6.0): event lists from GWOSC, parameter-estimation files and skymaps from the Zenodo
 releases, and the LVK search-sensitivity injections.
 
 Analyses

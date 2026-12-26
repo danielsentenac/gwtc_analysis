@@ -17,7 +17,8 @@ Catalogs are named by case-sensitive keys. All of them are **confident catalogs*
 | `GWTC-4` | GWTC-4.0 | O4a, plus GW230518 from the engineering run ER15 | 129 | [Zenodo 17602505](https://zenodo.org/records/17602505) |
 | `GWTC-4.1` | GWTC-4.1, update of GWTC-4.0 | O4a, plus two events from ER15 | 140 | [Zenodo 20275769](https://zenodo.org/records/20275769) |
 | `GWTC-5` | GWTC-5.0 | O4b, plus 5 events of 6–8 April 2024, just before O4b | 161 | [Zenodo 20348005](https://zenodo.org/records/20348005) (part 1, with the skymaps) and [20348006](https://zenodo.org/records/20348006) (part 2) |
-| `ALL` | all the catalogs above except the update GWTC-4.1 | O1 to O4b | | |
+| `GWTC-6` | GWTC-6.0 | O4c (PE and skymaps for 68 of them) | 101 | [Zenodo 24406113](https://zenodo.org/records/24406113) |
+| `ALL` | all the catalogs above except the update GWTC-4.1 | O1 to O4c | | |
 
 `GWTC-4.1` is an **update** of GWTC-4.0: the same O4a data re-analysed, with the 129 events of
 GWTC-4.0 and 11 new ones. It is used only when named (`--catalogs GWTC-4.1`), in place of `GWTC-4` for
@@ -53,7 +54,7 @@ gwtc_analysis parameters_estimation --src-name GW231223_032836
 gwtc_analysis parameters_estimation --src-name GW170817 \
     --overlay-start 0.2 --overlay-stop 0.2 --overlay-fmax 1000 --q-start 2 --q-stop 2 --q-fmax 1000
 
-# merger rates, with the GWTC-5.0 injections downloaded automatically
+# merger rates, with the GWTC-6.0 injections downloaded automatically
 gwtc_analysis rates
 
 # Hubble constant, spectral siren: prepare the inputs, then 4 sampler runs, 2 at a time

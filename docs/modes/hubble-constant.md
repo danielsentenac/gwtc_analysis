@@ -105,7 +105,7 @@ computed ([joint posterior](#joint-posterior)). The theory is in [Hubble constan
 |---|---|---|
 | Event list | the GWOSC lists (confident and marginal) of the catalogs of the sensitivity release | name, GPS time, published FAR, source-frame masses: for the selection only |
 | PE samples | each event's PE release on Zenodo (or the `--data-repo` mirror): the file whose samples follow their sampling prior, `*_mixed_nocosmo.h5` up to GWTC-3, the `combined` file from GWTC-4.0 | from the first available of `C00:IMRPhenomXPHM-SpinTaylor`, `C01:IMRPhenomXPHM`, `C00:IMRPhenomXPHM` (else another IMRPhenomXPHM analysis, else a `HighSpin` tidal one, as for GW190425): detector-frame \(m_1, m_2\), \(d_L\), the sky position, and the recorded distance prior |
-| Injections | the cumulative LVK sensitivity release of `--sensitivity-release` (Zenodo 16740128 for `gwtc4`, 19500052 for `gwtc5`): the mixture of semi-analytic O1+O2 and real O3-onward injections, Cartesian spins | the found injections in \((m_{1,\text{det}}, m_{2,\text{det}}, d_L)\), with their draw density, the number generated and the analysis time |
+| Injections | the cumulative LVK sensitivity release of `--sensitivity-release` (Zenodo 16740128 for `gwtc4`, 19500052 for `gwtc5`, 22286569 for `gwtc6`): the mixture of semi-analytic O1+O2 and real O3-onward injections, Cartesian spins | the found injections in \((m_{1,\text{det}}, m_{2,\text{det}}, d_L)\), with their draw density, the number generated and the analysis time |
 | Galaxy catalog (dark only) | the file built by [galaxy_catalog](galaxy-catalog.md) | icarogw's line-of-sight galaxy density per sky pixel and redshift |
 
 ### What the mode does
@@ -130,7 +130,7 @@ computed ([joint posterior](#joint-posterior)). The theory is in [Hubble constan
    of `CBC_vanilla_rate` with a galaxy catalog. An injection subset is a fixed random draw, with the number
    generated scaled by the kept fraction.
 5. **Priors**: H₀ uniform in 10–200 km/s/Mpc; the population priors of the GWTC-4.0 paper (`--sensitivity-release
-   gwtc4`) or of the GWTC-5.0 paper (`gwtc5`, wider Multi Peak widths), written in `h0_icarogw.priors`.
+   gwtc4`) or of the GWTC-5.0 paper (`gwtc5`, wider Multi Peak widths), or, for FullPop-4.0, of the GWTC-6.0 paper [\[149\]](../references.md#ref-149) (`gwtc6`), written in `h0_icarogw.priors`.
 6. **Sample** (`sample`): one bilby/dynesty run per seed, `acceptance-walk` with `--nlive` live points and
    `--naccept` accepted steps, a checkpoint every 10 minutes; before the first run, a probe chooses the injection
    subset ([details](#injection-subsets-probe-and-reweighting)).
@@ -196,7 +196,7 @@ more events, its 68% interval is about 30–40% narrower than MLTP's (40% in the
 
 *The fitted primary-mass models of the GWTC-4.0 spectral sirens (each at the posterior median of its parameters,
 with its 90% band), over the
-primary masses of the confident events of GWTC-1 to GWTC-5.0 divided by the sensitive volume-time ⟨VT⟩ of each mass
+primary masses of the confident events of GWTC-1 to GWTC-6.0 divided by the sensitive volume-time ⟨VT⟩ of each mass
 (not a population fit). Once the selection is removed, the peak near 10 M☉ is the strongest BBH feature: MLTP puts a
 narrow Gaussian on it, while PLP's single Gaussian (prior 20–50 M☉) stays on the 30 M☉ bump and its power law
 only approximates the low-mass excess with its smoothed lower edge. FullPop-4.0 (dashed) adds the neutron stars
@@ -672,7 +672,7 @@ so the sampling can run on another machine that has icarogw (a computing cluster
    python h0_icarogw.py run --workdir RDIR --seed N --mass-model M --prior-set P --inj-fraction 1
    ```
 
-   (`M` = `plp`, `mltp` or `fullpop4`; `P` = `gwtc4`, or `gwtc5` with `--sensitivity-release gwtc5`), then
+   (`M` = `plp`, `mltp` or `fullpop4`; `P` = `gwtc4`, or `gwtc5`, `gwtc6` with the same `--sensitivity-release`), then
    `python h0_icarogw.py combine --workdir RDIR`. With all the injections (`--inj-fraction 1`) no reweighting
    is needed. With a subset (`--inj-fraction 0.1`, faster), correct it after `combine` with
    `python h0_icarogw.py reweight --workdir RDIR --chunk 0 --nchunks 1` then
@@ -770,8 +770,8 @@ runs and with the same thresholds; these options are read by `prepare` only.
 
 | Option | Default | Meaning | When to change it |
 |---|---|---|---|
-| `--sensitivity-release` | `gwtc4` | the LVK injection release, which sets the runs that can be analysed: `gwtc4` = O1–O4a ([\[29\]](../references.md#ref-29), validated), `gwtc5` = O1–O4b (no validation run yet; the report compares Multi Peak with the GWTC-5.0 value, 71.0 (+21.0 / −17.5)); it also sets the priors: those of the GWTC-4.0 paper with `gwtc4`, of the GWTC-5.0 paper (wider Multi Peak widths) with `gwtc5` | to include O4b |
-| `--catalogs` | all the runs of the release | keep only the runs of these catalogs, for both events and injections: `GWTC-1` (O1–O2), `GWTC-2.1` (O3a), `GWTC-3` (O3b), `GWTC-4` (O4a), `GWTC-5` (O4b), `GWTC-4.1` (the update of GWTC-4.0), or `ALL`. The runs must be in the release: `--catalogs GWTC-5` needs `--sensitivity-release gwtc5` | to analyse a subset (e.g. O4a alone) |
+| `--sensitivity-release` | `gwtc4` | the LVK injection release, which sets the runs that can be analysed: `gwtc4` = O1–O4a ([\[29\]](../references.md#ref-29), validated), `gwtc5` = O1–O4b (no validation run yet; the report compares Multi Peak with the GWTC-5.0 value, 71.0 (+21.0 / −17.5)), `gwtc6` = O1–O4c (no validation run yet; the report compares FullPop-4.0 with the GWTC-6.0 value, 68.7 (+12.2 / −12.1), which includes GW231123: with `--exclude GW200105_162426` and GWTC-4.1 in place of GWTC-4, the selection is the paper's, 301 of its 302 events, without GW230518, before the start of O4a: [example](#which-events-and-injections)); it also sets the priors: those of the GWTC-4.0 paper with `gwtc4`, of the GWTC-5.0 paper (wider Multi Peak widths) with `gwtc5`, and with `gwtc6` those of the GWTC-6.0 paper for `fullpop4` (it has neither `plp` nor `mltp`, which keep the `gwtc5` priors) | to include O4b or O4c |
+| `--catalogs` | all the runs of the release | keep only the runs of these catalogs, for both events and injections: `GWTC-1` (O1–O2), `GWTC-2.1` (O3a), `GWTC-3` (O3b), `GWTC-4` (O4a), `GWTC-5` (O4b), `GWTC-6` (O4c), `GWTC-4.1` (the update of GWTC-4.0), or `ALL`. The runs must be in the release: `--catalogs GWTC-5` needs `--sensitivity-release gwtc5` or `gwtc6`, `GWTC-6` needs `gwtc6` | to analyse a subset (e.g. O4a alone) |
 | `--far-threshold` | 0.25 per year | events with a published FAR ≤ threshold; real injections found with FAR < threshold | to test the sensitivity to the event selection |
 | `--snr-threshold` | 10 | O1–O2 injections are semi-analytic: found when their network SNR is above this | with `--far-threshold`, to keep the two consistent |
 | `--min-mass` | by mass model: 3 M☉ for `plp` and `mltp` (possible neutron stars left out), none for `fullpop4` | both source-frame masses above it | rarely: the BBH mass models start at a few M☉ |
@@ -790,6 +790,9 @@ Examples:
 gwtc_analysis hubble_constant --workdir h0_o4a --stages prepare --catalogs GWTC-4
 # all of O1–O4b, with the GWTC-5.0 injections
 gwtc_analysis hubble_constant --workdir h0_gwtc5 --stages prepare --sensitivity-release gwtc5
+# all of O1–O4c, with the GWTC-6.0 injections and the event selection closest to the GWTC-6.0 paper
+gwtc_analysis hubble_constant --workdir h0_gwtc6 --stages prepare --sensitivity-release gwtc6 --mass-model fullpop4 \
+    --catalogs GWTC-1 GWTC-2.1 GWTC-3 GWTC-4.1 GWTC-5 GWTC-6 --exclude GW200105_162426
 ```
 
 ### Redshift source and population model

@@ -90,6 +90,7 @@ OBSERVING_RUNS: dict[str, ObservingRun] = {r.name: r for r in (
     ObservingRun("O3b", 1256655618, 1269363618),
     ObservingRun("O4a", 1368975618, 1389456018),
     ObservingRun("O4b", 1396796418, 1422118818),
+    ObservingRun("O4c", 1422118818, 1447516818),      # starts when O4b ends
 )}
 
 # in time order; the Zenodo record IDs are starting points, the version read is resolved at run time
@@ -110,6 +111,9 @@ CATALOGS: dict[str, Catalog] = {c.key: c for c in (
             zenodo=(ZenodoRelease("20348005", "IGWN-GWTC5p0-29ebe06b7_25-Archived_Skymaps.tar.gz"),  # part 1 of 2 (concept 20276105)
                     ZenodoRelease("20348006")),                                                     # part 2 of 2 (concept 20291739)
             s3_prefix="GWTC-5/"),
+    Catalog("GWTC-6", "GWTC-6.0", ("O4c",),
+            zenodo=(ZenodoRelease("24406113", "IGWN-GWTC6p0-31a88669f_20-Archived_Skymaps.tar.gz"),),  # concept 24406112
+            s3_prefix="GWTC-6/"),
 )}
 
 # the GLADE+ catalog of the GWTC-4.0 dark sirens (arXiv:2509.04348, Sections 2.2 and 3.2): the galaxy_catalog settings
@@ -117,6 +121,18 @@ CATALOGS: dict[str, Catalog] = {c.key: c for c in (
 _GWTC4_GLADE_K = dict(band="K-glade+", epsilon=1.0, nside=64, nside_mthr=32, mthr_percentile=50.0, zmin=0.0,
                       galaxy_selection="Type G, Kmag finite, zcmb > 0, sigmaz quadrature finite")
 SENSITIVITY_RELEASES: dict[str, SensitivityRelease] = {s.key: s for s in (
+    SensitivityRelease(
+        "gwtc6", "22286569", "GWTC-6.0 cumulative, real O3 + O4a + O4b + O4c injections (~1.2 GB)",
+        "GWTC-6.0 cumulative, semi-analytic O1+O2 + real O3+O4a+O4b+O4c injections",
+        ("O1", "O2", "O3a", "O3b", "O4a", "O4b", "O4c"),
+        real_file_re=r"^mixture-real_.*cartesian_spins.*\.hdf5?$",
+        semi_file_re=r"^mixture-semi_o1_o2-real_o3_o4a_o4bc-cartesian_spins.*\.hdf5?$",
+        # spectral sirens, GWTC-6.0 cosmology paper (arXiv:2612.23218), Table 3, icarogw and gwcosmo samples combined:
+        # 302 events, GW231123 included; 90% +21.1 / -19.4. It has no PLP or MLTP analysis
+        published={
+            "fullpop4": dict(ref="GWTC-6.0 cosmology, arXiv:2612.23218 (FullPop-4.0)", median=68.7, plus=12.2,
+                             minus=12.1, lo90=49.3, hi90=89.8),
+        }),
     SensitivityRelease(
         "gwtc5", "19500052", "GWTC-5.0 cumulative, real O3 + O4a + O4b injections (~900 MB)",
         "GWTC-5.0 cumulative, semi-analytic O1+O2 + real O3+O4a+O4b injections",
@@ -164,11 +180,11 @@ IGNORED_GWOSC_LISTS: dict[str, str] = {
     "GWTC-1-marginal": "marginal GWTC-1 candidates, none with FAR below 1 per year",
 }
 
-DEFAULT_RATES_RELEASE = "gwtc5"       # the latest release
+DEFAULT_RATES_RELEASE = "gwtc6"       # the latest release
 DEFAULT_H0_RELEASE = "gwtc4"          # the release of the reproduced, published analysis
 
 # Date of the last `gwtc_analysis check_catalogs` finding nothing new: update it with each registry check
-REGISTRY_CHECKED = "2026-10-05"
+REGISTRY_CHECKED = "2026-12-26"
 
 
 # ---------------------------------------------------------------------------

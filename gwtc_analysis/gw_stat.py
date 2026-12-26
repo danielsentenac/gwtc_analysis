@@ -12,7 +12,7 @@ Why this exists
 The GWOSC v2 parameters endpoint often provides only a scalar `sky_area` for a subset
 of events and may not expose skymap links uniformly. However, the LVK "confident"
 catalog PE releases on Zenodo include comprehensive skymap tarballs (GWTC-2.1,
-GWTC-3, GWTC-4.0, GWTC-5.0). The Zenodo record is resolved per catalog in
+GWTC-3, GWTC-4.0, GWTC-5.0, GWTC-6.0). The Zenodo record is resolved per catalog in
 data_repo.py: the latest version by default, or an explicitly requested one.
 
 This module provides:
@@ -510,8 +510,8 @@ def resolve_galaxy_inputs_dir(
     Resolve the Galaxy-staged directory for a given catalog and kind.
 
     Expected directory names:
-      - GWTC-2.1-PE, GWTC-3-PE, GWTC-4-PE, GWTC-5-PE
-      - GWTC-2.1-SKYMAPS, GWTC-3-SKYMAPS, GWTC-4-SKYMAPS, GWTC-5-SKYMAPS
+      - GWTC-2.1-PE, GWTC-3-PE, GWTC-4-PE, GWTC-5-PE, GWTC-6-PE
+      - GWTC-2.1-SKYMAPS, GWTC-3-SKYMAPS, GWTC-4-SKYMAPS, GWTC-5-SKYMAPS, GWTC-6-SKYMAPS
     Under base_dir (default: galaxy_inputs).
 
     GWTC-1 is mapped to GWTC-2.1.
@@ -541,7 +541,7 @@ def _galaxy_inputs_blob_dir() -> Path:
     return job_dir / "inputs"
 
 # Map used for an event when the requested label has none: the Mixed map (GWTC-2.1 to GWTC-4.0), else the
-# waveform run on every event of GWTC-4.0 and GWTC-5.0 (no Mixed maps in GWTC-5.0), else the others.
+# waveform run on every event since GWTC-4.0 (no Mixed maps in GWTC-5.0, one in GWTC-6.0), else the others.
 SKYMAP_FALLBACK = ("Mixed", "IMRPhenomXPHM_SpinTaylor", "IMRPhenomXPHM", "IMRPhenomXPNR", "NRSur7dq4",
                    "SEOBNRv5PHM", "SEOBNRv4PHM")
 
@@ -549,14 +549,23 @@ SKYMAP_FALLBACK = ("Mixed", "IMRPhenomXPHM_SpinTaylor", "IMRPhenomXPHM", "IMRPhe
 def skymap_waveform(name: str) -> str:
     """Waveform label of a skymap file name: '..._PEDataRelease_cosmo_reweight_C01:IMRPhenomXPHM.fits' (GWTC-2.1,
     GWTC-3; ':' may have become '_' in a copy) or '...-GW240615_113620-IMRPhenomXPHM_SpinTaylor_Skymap_PEDataRelease
-    .fits.gz' (GWTC-4.0 onward)."""
+    .fits.gz' (GWTC-4.0 onward). GWTC-6.0 adds the calibration version and the sampler ('...-C00_SEOBNRv5PHM_RIFT_
+    Skymap_...'): see `_plain_waveform`."""
     base = os.path.basename(str(name))
     base = re.sub(r"\.fits(\.gz)?$", "", base, flags=re.I)
     m = re.search(r"GW\d{6}_\d{6}-(.+?)_Skymap", base)
     if m:
-        return m.group(1)
+        return _plain_waveform(m.group(1))
     m = re.search(r"_C\d\d[:_](.+)$", base)
     return m.group(1) if m else "Unknown"
+
+
+def _plain_waveform(s: str) -> str:
+    """A PE label or its form in a skymap name without the calibration version (C00) and, in the GWTC-6.0 names, the
+    default sampler and its settings: 'C00:IMRPhenomXPHM-SpinTaylor:Bilby' -> 'IMRPhenomXPHM-SpinTaylor'. The other
+    samplers stay ('SEOBNRv5PHM_RIFT', 'SEOBNRv5PHM_DINGO'): they are other maps of the same waveform."""
+    s = re.sub(r"^C\d\d[:_]", "", str(s))
+    return re.sub(r"[:_]Bilby([:_]multiband)?(?=[:_]|$)", "", s)
 
 
 def _wf_norm(s: str) -> str:
@@ -570,7 +579,7 @@ def choose_skymap(by_waveform: dict, prefer: str | None = "Mixed"):
     if not by_waveform:
         return None
     norm = {_wf_norm(k): k for k in sorted(by_waveform)}
-    want = re.sub(r"^C\d\d:", "", prefer or "")
+    want = _plain_waveform(prefer or "")
     for cand in ((want,) if want else ()) + SKYMAP_FALLBACK:
         k = norm.get(_wf_norm(cand))
         if k is not None:
@@ -1052,7 +1061,7 @@ def add_localization_area_from_galaxy(
     Compute A{cred*100} sky area for events using skymaps staged by Galaxy.
 
     Expected directories under base_dir:
-      GWTC-2.1-SKYMAPS, GWTC-3-SKYMAPS, GWTC-4-SKYMAPS, GWTC-5-SKYMAPS
+      GWTC-2.1-SKYMAPS, GWTC-3-SKYMAPS, GWTC-4-SKYMAPS, GWTC-5-SKYMAPS, GWTC-6-SKYMAPS
     GWTC-1 is mapped to GWTC-2.1.
     """
     skymap_dir = resolve_galaxy_inputs_dir(

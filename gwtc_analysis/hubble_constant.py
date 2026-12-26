@@ -434,7 +434,7 @@ def prepare_inputs(workdir: Path, release: str, sensitivity_file, far_threshold:
     missing = [r for r in (runs or ()) if r not in release_runs]
     if missing:             # checked before filtering: an uncovered run must not fall back to all the release's runs
         raise ValueError(f"The {release} sensitivity release does not cover {', '.join(missing)}: choose a "
-                         "--sensitivity-release that does (gwtc5 for O4b)")
+                         f"--sensitivity-release that does ({_reg.release_runs_help()})")
     galaxy_catalog = Path(galaxy_catalog).expanduser().resolve() if galaxy_catalog else None
     inj_path = h0_sensitivity_path(sensitivity_file, release)
     _check_reprepare(workdir, dict(release=release, far_threshold=float(far_threshold),

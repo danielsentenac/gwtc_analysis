@@ -36,6 +36,15 @@ was checked against the arXiv API.
 **[10]** LVK, *GWTC-5.0: Observations from the Second Part of the Fourth LIGO-Virgo-KAGRA Observing Run and Updates to the Gravitational-Wave Transient Catalog*. [arXiv:2605.27225](https://arxiv.org/abs/2605.27225)
 {: #ref-10 }
 
+**[145]** LVK, *GWTC-6.0: An Introduction to Version 6.0 of the Gravitational-Wave Transient Catalog*. [arXiv:2612.29073](https://arxiv.org/abs/2612.29073)
+{: #ref-145 }
+
+**[146]** LVK, *GWTC-6.0: Methods for Identifying and Characterizing Gravitational-wave Transients*. [arXiv:2612.29074](https://arxiv.org/abs/2612.29074)
+{: #ref-146 }
+
+**[147]** LVK, *GWTC-6.0: Observations Up to the End of the Fourth LIGO-Virgo-KAGRA Observing Run*. [arXiv:2612.23563](https://arxiv.org/abs/2612.23563)
+{: #ref-147 }
+
 ## Populations and merger rates
 
 **[11]** LVK, *Population Properties of Compact Objects from the Second LIGO-Virgo Gravitational-Wave Transient Catalog*. Definition of the Power Law + Peak model and its smoothing (App. B). [arXiv:2010.14533](https://arxiv.org/abs/2010.14533)
@@ -49,6 +58,9 @@ was checked against the arXiv API.
 
 **[14]** LVK, *GWTC-5.0: Population Properties of Merging Compact Binaries*. [arXiv:2605.27226](https://arxiv.org/abs/2605.27226)
 {: #ref-14 }
+
+**[148]** LVK, *GWTC-6.0: Population Properties of Merging Compact Binaries*. [arXiv:2612.23189](https://arxiv.org/abs/2612.23189); data release [Zenodo 25102420](https://zenodo.org/records/25102420)
+{: #ref-148 }
 
 **[15]** C. Talbot and E. Thrane, *Measuring the binary black hole mass spectrum with an astrophysically motivated parameterization*. Origin of the Power Law + Peak model. [arXiv:1801.02699](https://arxiv.org/abs/1801.02699)
 {: #ref-15 }
@@ -99,6 +111,9 @@ was checked against the arXiv API.
 
 **[30]** LVK, *GWTC-5.0: Constraints on the Cosmic Expansion Rate and Modified Gravitational-wave Propagation*. [arXiv:2605.27227](https://arxiv.org/abs/2605.27227)
 {: #ref-30 }
+
+**[149]** LVK, *GWTC-6: Constraints on the Cosmic Expansion Rate and Modified Gravitational-Wave Propagation*. [arXiv:2612.23218](https://arxiv.org/abs/2612.23218)
+{: #ref-149 }
 
 **[31]** Y. Liu, P. Wu, J.-J. Wei and X.-F. Wu, *Probing the Mass–Redshift Dependence of Binary Black Holes and its Implications for H₀ with GWTC-5.0*. A recent test of the key assumption of spectral sirens, a mass distribution that does not evolve with redshift. [arXiv:2609.25662](https://arxiv.org/abs/2609.25662)
 {: #ref-31 }
@@ -490,6 +505,7 @@ LIGO O3 data*. Phys. Rev. D 105, 102001 (2022). Data: [LIGO-P2100343](https://dc
 | GWTC-4.0 PE and skymaps | [Zenodo 17602505](https://zenodo.org/records/17602505) |
 | GWTC-4.1 PE and skymaps (O4a re-analysed) | [Zenodo 20275769](https://zenodo.org/records/20275769) |
 | GWTC-5.0 PE and skymaps | [Zenodo 20348005](https://zenodo.org/records/20348005), [20348006](https://zenodo.org/records/20348006) |
+| GWTC-6.0 PE and skymaps | [Zenodo 24406113](https://zenodo.org/records/24406113) |
 | GWTC-4.0 lensing searches (posterior-overlap results of every O4a pair) | [Zenodo 18163632](https://zenodo.org/records/18163632) |
 | GWTC-4.0 cosmology (posteriors and settings of the H₀ analyses) | [Zenodo 22284039](https://zenodo.org/records/22284039) |
 | Sub-solar-mass searches, O4a (triggers, VT binned in chirp mass, injections) | [Zenodo 19338460](https://zenodo.org/records/19338460) |
@@ -497,6 +513,8 @@ LIGO O3 data*. Phys. Rev. D 105, 102001 (2022). Data: [LIGO-P2100343](https://dc
 | GW250114 (area law) | [Zenodo 16877102](https://zenodo.org/records/16877102) |
 | GWTC-4.0 sensitivity injections | [Zenodo 16740128](https://zenodo.org/records/16740128) |
 | GWTC-5.0 sensitivity injections | [Zenodo 19500052](https://zenodo.org/records/19500052) |
+| GWTC-6.0 sensitivity injections | [Zenodo 22286569](https://zenodo.org/records/22286569) |
+| GWTC-6.0 cosmology (posteriors of the H₀ analyses) | [Zenodo 24369472](https://zenodo.org/records/24369472) |
 | GW230529 discovery release | [Zenodo 10845779](https://zenodo.org/records/10845779), [LIGO-P2300352](https://dcc.ligo.org/LIGO-P2300352/public) |
 | GW190425 discovery release | [LIGO-P2000026](https://dcc.ligo.org/LIGO-P2000026/public) |
 | GW200105 / GW200115 discovery release | [LIGO-P2100143](https://dcc.ligo.org/LIGO-P2100143/public) |

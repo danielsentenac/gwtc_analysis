@@ -30,7 +30,7 @@ gwtc_analysis event_selection --catalogs ALL --detectors H L V
 | `--q-min`, `--q-max` | mass ratio q = m₂/m₁ ≤ 1, from the two median masses (not the median of the q posterior) |
 | `--snr-min` | network matched-filter SNR |
 | `--p-astro-min`, `--far-max` | probability of astrophysical origin, false-alarm rate (per year): GWOSC's values, those of the pipeline that ranks the event best |
-| `--runs` | observing runs (`O1` … `O4b`), from the GPS time of the event |
+| `--runs` | observing runs (`O1` … `O4c`), from the GPS time of the event |
 | `--area-max` | sky area of the 90% credible region (deg²), from the skymaps; `--area-cred` sets another level (0.5 → A50) |
 | `--detectors` | the detector network: `H`, `L`, `V` (also `K`, `G`); `--detectors-match` sets how (`all`, `exact`, `any`) |
 | `--preset` | a class of sources: `neutron-stars`, `mass-gap`, `hierarchical` |

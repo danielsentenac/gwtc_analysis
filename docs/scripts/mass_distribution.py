@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 
 SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
 BLUE, ORANGE = "#2a78d6", "#eb6834"
-CATALOGS = ("GWTC-1-confident", "GWTC-2.1-confident", "GWTC-3-confident", "GWTC-4.0", "GWTC-5.0")
+CATALOGS = ("GWTC-1-confident", "GWTC-2.1-confident", "GWTC-3-confident", "GWTC-4.0", "GWTC-5.0", "GWTC-6.0")
 
 events = {}
 for cat in CATALOGS:
@@ -62,7 +62,7 @@ for x, text in ((1.45, "neutron stars"), (10, "~10 M$_\\odot$ peak"), (35, "~35 
     ax.annotate(text, xy=(x, ymax * 1.02), ha="center", va="bottom", fontsize=9, color=INK2)
     ax.axvline(x, color=INK2, lw=0.8, ls=(0, (3, 3)), zorder=1)
 ax.set_ylim(0, ymax * 1.18)
-ax.set_title(f"Primary masses of {len(m1)} confident GW events (GWTC-1 to GWTC-5.0, GWOSC)", color=INK, fontsize=11, loc="left")
+ax.set_title(f"Primary masses of {len(m1)} confident GW events (GWTC-1 to GWTC-6.0, GWOSC)", color=INK, fontsize=11, loc="left")
 ax.legend(frameon=False, fontsize=9, loc="upper right", bbox_to_anchor=(1.0, 0.86), labelcolor=INK2)
 fig.text(0.01, 0.01, "Observed distribution, not corrected for selection effects: heavy binaries are over-represented.",
          fontsize=8, color=INK2)

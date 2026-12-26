@@ -22,7 +22,7 @@ product it processes further is the LVK skymap, for the sky area.
 
 | Input | Source | What is in it |
 |---|---|---|
-| event list | the GWOSC event API, `gwosc.org/eventapi/jsonfull/<list>/`, the confident list of each catalog (GWTC-1-confident, GWTC-2.1-confident, GWTC-3-confident, GWTC-4.0, GWTC-4.1, GWTC-5.0) | per event: name and version, GPS time, median source-frame masses (m₁, m₂, total, final, chirp), luminosity distance, redshift, χ_eff, χ_p, network matched-filter SNR, FAR, p_astro |
+| event list | the GWOSC event API, `gwosc.org/eventapi/jsonfull/<list>/`, the confident list of each catalog (GWTC-1-confident, GWTC-2.1-confident, GWTC-3-confident, GWTC-4.0, GWTC-4.1, GWTC-5.0, GWTC-6.0) | per event: name and version, GPS time, median source-frame masses (m₁, m₂, total, final, chirp), luminosity distance, redshift, χ_eff, χ_p, network matched-filter SNR, FAR, p_astro |
 | detectors (`--include-detectors`) | the GWOSC v2 API, `gwosc.org/api/v2/event-versions/<name>-v<N>`, one call per event | the `detectors` list of the event version |
 | skymaps (`--include-area`) | the skymap tarball of the catalog's Zenodo PE release (GWTC-1: that of GWTC-2.1), or its copy on the S3 mirror or Galaxy | HEALPix FITS maps built by the LVK from the PE samples, one per waveform analysis |
 
@@ -41,7 +41,7 @@ product it processes further is the LVK skymap, for the sky area.
 5. **Detectors** (`--include-detectors`): the `detectors`, `n_det` and `has_V1` columns. The pie groups the
    networks into 1 detector, H1–L1, H1/L1–V1, H1–L1–V1 and H1–L1–V1–G1; other combinations are left out.
 6. **Sky area** (`--include-area`). The tarball is downloaded once into `.cache_gwosc/` in the working
-   directory. One map per event: `Mixed`, else IMRPhenomXPHM-SpinTaylor (the GWTC-5.0 case), else the
+   directory. One map per event: `Mixed`, else IMRPhenomXPHM-SpinTaylor (the GWTC-5.0 and GWTC-6.0 case), else the
    other waveforms in a fixed order. The map is read with `ligo.skymap.io.read_sky_map`, its greedy credible
    levels come from `ligo.skymap.postprocess.find_greedy_credible_levels`, and the area is the number of
    pixels at or below `--area-cred` times 41 252.96 deg² / N_pix. With `s3` or `galaxy`, the maps of the

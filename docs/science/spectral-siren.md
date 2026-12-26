@@ -449,6 +449,7 @@ alone unless stated; H₀ in km/s/Mpc and mass-peak positions in M☉, median an
 | GWTC-4.0, MLTP spectral siren + GW170817 | **75.4 (+17.5 / −9.1)**, product of the two posteriors ([below](#spectral-siren-and-gw170817)) | 73.6 (+15.5 / −9.2), paper [\[29\]](../references.md#ref-29) |
 | GWTC-4.0, FullPop-4.0 spectral siren + GW170817 | **74.1 (+13.4 / −8.0)**, product of the two posteriors ([below](#spectral-siren-and-gw170817)) | 73.4 (+12.8 / −8.6), paper [\[29\]](../references.md#ref-29) |
 | GWTC-5.0, spectral sirens + GW170817 + DES-Y6 galaxies | not run yet | 71.7 (+9.4 / −7.5), LVK 2026 [\[30\]](../references.md#ref-30) |
+| GWTC-6.0, FullPop-4.0 spectral siren | not run yet | 68.7 (+12.2 / −12.1), LVK 2026 [\[149\]](../references.md#ref-149) |
 | GW170817 bright siren (maximum a posteriori, not median) | **69.8 (+23.6 / −8.2)**, GWTC-1 PE samples ([bright siren](../modes/hubble-constant-bright.md#results)) | 70 (+12 / −8), LVK 2017 [\[27\]](../references.md#ref-27) |
 | Planck 2018 (cosmic microwave background) | not a GW measurement | 67.4 ± 0.5, Planck 2020 [\[33\]](../references.md#ref-33) |
 | SH0ES (distance ladder) | not a GW measurement | 73.0 ± 1.0, Riess et al. 2022 [\[34\]](../references.md#ref-34) |
@@ -594,7 +595,7 @@ detected, then corrected for selection effects.
 *Top: the primary masses as detected, with two peaks near 10 and 35 M☉. Bottom: the same events divided by the
 sensitive volume-time ⟨VT⟩ of each mass, from the LVK injections: a merger rate per ln m₁. Heavy binaries are seen
 much farther, so the 35 M☉ peak of the detections is mostly a selection effect, and the 10 M☉ peak becomes the
-strongest BBH feature. These figures use the events of GWTC-1 to GWTC-5.0 and are not population fits (m₂ uniform
+strongest BBH feature. These figures use the events of GWTC-1 to GWTC-6.0 and are not population fits (m₂ uniform
 in [1, m₁], no redshift evolution); the H₀ fits use the 137 BBHs of GWTC-4.0 and fit the population together with
 H₀. Made by the scripts of [`docs/scripts`](https://github.com/danielsentenac/gwtc_analysis/tree/main/docs/scripts).*
 
@@ -674,4 +675,4 @@ has the sharpest peak of the three at 9 M☉; above, it agrees with MLTP.
   samples, the choice of the samples moves H₀ by up to about 8 km/s/Mpc. The injection subset and the PE
   subset of the runs are corrected by the reweighting (all the injections, all 5000 PE samples).
 - **Prior dependence** of the upper part of the H₀ interval.
-- **`gwtc5` release** (O1–O4b) not yet validated against a published result.
+- **`gwtc5` and `gwtc6` releases** (O1–O4b, O1–O4c) not yet validated against a published result.

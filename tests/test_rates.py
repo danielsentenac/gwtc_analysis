@@ -187,7 +187,7 @@ def test_sensitivity_release_is_retrieved_automatically(tmp_path, monkeypatch):
 
 def test_cli_sensitivity_release_choices():
     """The CLI offers the registered releases, defaulting to the latest catalog."""
-    assert build_parser().parse_args(["rates"]).sensitivity_release == cat.RATES_DEFAULT_RELEASE == "gwtc5"
+    assert build_parser().parse_args(["rates"]).sensitivity_release == cat.RATES_DEFAULT_RELEASE == "gwtc6"
     assert build_parser().parse_args(["rates", "--sensitivity-release", "gwtc4"]).sensitivity_release == "gwtc4"
     with pytest.raises(SystemExit):
         build_parser().parse_args(["rates", "--sensitivity-release", "gwtc3"])

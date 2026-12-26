@@ -3,12 +3,12 @@
 Same figure as docs/img/mass_distribution.png (median-mass histogram + sum of the event uncertainties), with each
 bin and each point of the curve divided by the sensitive volume-time <VT> of binaries of that primary mass:
 dR/dln m1 = N_bin / (<VT>_bin dln m1). The events and the injections are those of the `rates` mode (FAR at most
-1/yr, inside the periods covered by the injections, GWTC-1 to GWTC-5 with the gwtc5 sensitivity release, the
+1/yr, inside the periods covered by the injections, GWTC-1 to GWTC-6 with the gwtc6 sensitivity release, the
 semi-analytic O1-O2 injections included), and <VT> is computed with its `_sensitive_vt`.
 
 Writes docs/img/mass_distribution_selection_corrected.png. Run from anywhere:
     python docs/scripts/mass_distribution_selection_corrected.py
-The first run downloads the injection file of the release (about 1 GB) into the Zenodo cache; it needs about
+The first run downloads the injection file of the release (about 1.4 GB) into the Zenodo cache; it needs about
 3 GB of memory.
 """
 import json
@@ -26,14 +26,14 @@ from gwtc_analysis import catalogs as cat                      # noqa: E402
 from gwtc_analysis import catalog_registry as reg              # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1] / "img"
-CATALOGS = ["GWTC-1", "GWTC-2.1", "GWTC-3", "GWTC-4", "GWTC-5"]
+CATALOGS = ["GWTC-1", "GWTC-2.1", "GWTC-3", "GWTC-4", "GWTC-5", "GWTC-6"]
 FAR, SNR, NS_MAX = 1.0, 10.0, 2.5
 SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
 BLUE, ORANGE = "#2a78d6", "#eb6834"
 
 # --- injections and events, as the rates mode selects them --------------------------------------------------------
 runs = cat.catalog_runs(CATALOGS)
-inj = cat._load_found_injections(cat._rates_sensitivity_path(None, "gwtc5", semi_analytic=True), FAR, SNR, runs=runs)
+inj = cat._load_found_injections(cat._rates_sensitivity_path(None, "gwtc6", semi_analytic=True), FAR, SNR, runs=runs)
 events = cat._rates_events(inj["segments"], FAR, NS_MAX, reg.gwosc_lists(CATALOGS))
 events = events[events["class"] != "unknown"]
 print(f"{len(inj['redshift'])} found injections; {len(events)} events (FAR <= {FAR}/yr, inside the injection periods)")
@@ -110,10 +110,10 @@ for sp in ("left", "bottom"):
 ax.tick_params(colors=INK2, labelsize=9)
 ax.set_xlabel("Primary mass $m_1$ (source frame, M$_\\odot$)", color=INK2, fontsize=10)
 ax.set_ylabel("Merger rate dR/d ln m$_1$ (Gpc$^{-3}$ yr$^{-1}$)", color=INK2, fontsize=10)
-ax.set_title(f"Primary masses of {len(em1)} GW events, corrected for selection effects (GWTC-1 to GWTC-5.0)",
+ax.set_title(f"Primary masses of {len(em1)} GW events, corrected for selection effects (GWTC-1 to GWTC-6.0)",
              color=INK, fontsize=10.5, loc="left")
 ax.legend(frameon=False, fontsize=8.5, labelcolor=INK2, loc="upper right", bbox_to_anchor=(1, 0.9))
-fig.text(0.01, 0.01, "⟨VT⟩ from the LVK injections (gwtc5 release, FAR ≤ 1/yr): m$_2$ uniform in [1, m$_1$], isotropic "
+fig.text(0.01, 0.01, "⟨VT⟩ from the LVK injections (gwtc6 release, FAR ≤ 1/yr): m$_2$ uniform in [1, m$_1$], isotropic "
          "spins,\nno redshift evolution. 90% Poisson intervals; bins with fewer than 20 effective injections left out.",
          fontsize=7, color=INK2)
 fig.tight_layout(rect=(0, 0.06, 1, 1))

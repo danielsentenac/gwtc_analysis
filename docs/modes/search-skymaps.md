@@ -12,12 +12,12 @@ gwtc_analysis search_skymaps --catalogs GWTC-4 --ra-deg 265.0 --dec-deg -46.0 --
 
 - `--skymap-label` chooses the analysis whose skymap is used, one map per event: `Mixed`, the combined
   samples, by default. An event without a map for that label falls back to `Mixed`, then to
-  `IMRPhenomXPHM_SpinTaylor`: GWTC-5.0 has no `Mixed` maps, so its events use the IMRPhenomXPHM-SpinTaylor
-  map, the only waveform run on all of them; then to the other waveforms in a fixed order
+  `IMRPhenomXPHM_SpinTaylor`: GWTC-5.0 has no `Mixed` maps and GWTC-6.0 one (GW250207_115645), so their other
+  events use the IMRPhenomXPHM-SpinTaylor map, the only waveform run on all of them; then to the other waveforms in a fixed order
   ([Method](#method)). `any` searches every map of every event (with `--counterparts`, one map per event,
   as `Mixed`).
 - GWTC-1 events are covered by the GWTC-2.1 skymap release; `ALL` expands to GWTC-2.1, GWTC-3,
-  GWTC-4 and GWTC-5.
+  GWTC-4, GWTC-5 and GWTC-6.
 - Skymaps come from `--data-repo`: the Zenodo tarballs (a given version with `--zenodo-version`), the
   S3 bucket, or Galaxy collections.
 

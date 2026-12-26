@@ -174,12 +174,14 @@ def build_likelihood(pe_samples: int, inj_fraction: float, mass_model: str = "pl
     return like, rate, cat, inj
 
 
-PRIOR_SETS = ("gwtc4", "gwtc5")
+PRIOR_SETS = ("gwtc4", "gwtc5", "gwtc6")
 
 
 def priors(mass_model: str = "plp", prior_set: str = "gwtc4"):
-    """Priors of the LVK cosmology papers: GWTC-4.0 (arXiv:2509.04348, Tables 3 to 6) or GWTC-5.0
-    (arXiv:2605.27227, Tables 5 and 8), which widens the MLTP peak widths. FullPop-4.0: Table 5 of GWTC-4.0 (icarogw
+    """Priors of the LVK cosmology papers: GWTC-4.0 (arXiv:2509.04348, Tables 3 to 6), GWTC-5.0
+    (arXiv:2605.27227, Tables 5 and 8), which widens the MLTP peak widths, or GWTC-6.0 (arXiv:2612.23218), which has
+    FullPop-4.0 with other bounds, read here from the icarogw result file of its data release (Zenodo 24369472), and
+    neither PLP nor MLTP: those keep the GWTC-5.0 priors. FullPop-4.0: Table 5 of GWTC-4.0 (icarogw
     names: bottomsmooth and topsmooth are the smoothings at mmin and mmax, leftdip, rightdip, leftdipsmooth,
     rightdipsmooth and deep the dip)."""
     if prior_set not in PRIOR_SETS:
@@ -191,16 +193,18 @@ def priors(mass_model: str = "plp", prior_set: str = "gwtc4"):
     P["H0"] = U(10, 200, "H0")
     P["Om0"] = OM0
     if mass_model == "fullpop4":
-        if prior_set != "gwtc4":
-            raise SystemExit("[h0] FullPop-4.0 has the GWTC-4.0 priors only (--prior-set gwtc4)")
-        for k in ("alpha_1", "alpha_2", "beta_bottom", "beta_top"):
-            P[k] = U(-4, 12, k)
-        P["mmin"], P["mmax"] = U(0.4, 1.4, "mmin"), U(50, 200, "mmax")
+        if prior_set == "gwtc5":
+            raise SystemExit("[h0] FullPop-4.0 has the GWTC-4.0 and GWTC-6.0 priors only (--prior-set gwtc4 or gwtc6)")
+        g6 = prior_set == "gwtc6"
+        for k, b in dict(alpha_1=(-1, 7), alpha_2=(-1, 6), beta_bottom=(-1, 5), beta_top=(0, 6)).items():
+            P[k] = U(*(b if g6 else (-4, 12)), k)
+        P["mmin"], P["mmax"] = U(1.0 if g6 else 0.4, 1.4, "mmin"), U(50, 300 if g6 else 200, "mmax")
         P["bottomsmooth"], P["topsmooth"] = LU(1e-2, 1, "bottomsmooth"), LU(1e-3, 10, "topsmooth")
-        P["mu_g_low"], P["sigma_g_low"] = U(5, 150, "mu_g_low"), U(0.4, 5, "sigma_g_low")
-        P["mu_g_high"], P["sigma_g_high"] = U(5, 150, "mu_g_high"), U(0.4, 10, "sigma_g_high")
+        P["mu_g_low"] = U(*((6, 12) if g6 else (5, 150)), "mu_g_low")
+        P["mu_g_high"] = U(*((15, 35) if g6 else (5, 150)), "mu_g_high")
+        P["sigma_g_low"], P["sigma_g_high"] = U(0.4, 5, "sigma_g_low"), U(0.4, 20 if g6 else 10, "sigma_g_high")
         P["lambda_g"], P["lambda_g_low"] = U(0, 1, "lambda_g"), U(0, 1, "lambda_g_low")
-        P["leftdip"], P["rightdip"] = U(1.5, 3, "leftdip"), U(5, 9, "rightdip")
+        P["leftdip"], P["rightdip"] = U(1.5, 3, "leftdip"), U(5, 7 if g6 else 9, "rightdip")
         P["leftdipsmooth"], P["rightdipsmooth"] = LU(0.01, 2, "leftdipsmooth"), LU(0.01, 2, "rightdipsmooth")
         P["deep"] = U(0, 1, "deep")
         P["gamma"], P["kappa"], P["zp"] = U(0, 12, "gamma"), U(0, 6, "kappa"), U(0, 4, "zp")
@@ -210,7 +214,7 @@ def priors(mass_model: str = "plp", prior_set: str = "gwtc4"):
     if mass_model == "plp":
         P["mu_g"], P["sigma_g"], P["lambda_peak"] = U(20, 50, "mu_g"), U(0.4, 10, "sigma_g"), U(0, 1, "lambda_peak")
     elif mass_model == "mltp":
-        wide = prior_set == "gwtc5"
+        wide = prior_set in ("gwtc5", "gwtc6")
         P["mu_g_low"], P["sigma_g_low"] = U(5, 100, "mu_g_low"), U(0.4, 10 if wide else 5, "sigma_g_low")
         P["mu_g_high"], P["sigma_g_high"] = U(5, 100, "mu_g_high"), U(0.4, 15 if wide else 10, "sigma_g_high")
         P["lambda_g"], P["lambda_g_low"] = U(0, 1, "lambda_g"), U(0, 1, "lambda_g_low")

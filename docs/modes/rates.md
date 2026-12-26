@@ -5,20 +5,21 @@ holes (BBH), per Gpc³ per year, as R = N / ⟨VT⟩. The method is explained in
 [Merger rates](../science/merger-rates.md).
 
 ```bash
-gwtc_analysis rates                               # GWTC-5.0 injections (O3 + O4a + O4b)
+gwtc_analysis rates                               # GWTC-6.0 injections (O3 + O4a + O4b + O4c)
+gwtc_analysis rates --sensitivity-release gwtc5   # GWTC-5.0 injections (O3 + O4a + O4b)
 gwtc_analysis rates --sensitivity-release gwtc4   # GWTC-4.0 injections (O3 + O4a)
 ```
 
 ## What is counted
 
-- **N:** the GWOSC candidates of GWTC-1, GWTC-2.1, GWTC-3, GWTC-4.0 and GWTC-5.0 (the confident and
+- **N:** the GWOSC candidates of GWTC-1, GWTC-2.1, GWTC-3, GWTC-4.0, GWTC-5.0 and GWTC-6.0 (the confident and
   marginal lists of GWTC-2.1 and GWTC-3, the single list of the others), inside the observing periods
   covered by the injections and with a false-alarm rate at most `--far-threshold` (1 per year by default;
   inclusive, the published values being rounded). GWTC-1 events count only with `--catalogs GWTC-1`, as
   the default injections start with O3. They are classified by their median source-frame masses,
   neutron stars being below `--ns-max-mass` (2.5 M☉). Candidates without masses are left out.
 - **⟨VT⟩:** the sensitive volume-time of each population, from the LVK injections, downloaded
-  automatically (`--sensitivity-release gwtc5` by default, or `gwtc4`; `--sensitivity-file` for a
+  automatically (`--sensitivity-release gwtc6` by default, or `gwtc5`, `gwtc4`; `--sensitivity-file` for a
   local file).
 
 The observing periods are those of the injections (their times split at gaps longer than a week), so
@@ -36,11 +37,12 @@ injections, so that the counts and the sensitive volume-time describe the same o
 | `GWTC-3` | O3b |
 | `GWTC-4` | O4a |
 | `GWTC-5` | O4b |
+| `GWTC-6` | O4c |
 
 ```bash
 gwtc_analysis rates --catalogs GWTC-5          # O4b only
 gwtc_analysis rates --catalogs GWTC-4 GWTC-5   # O4a + O4b
-gwtc_analysis rates --catalogs ALL             # O1 to O4b
+gwtc_analysis rates --catalogs ALL             # O1 to O4c
 ```
 
 Without `--catalogs`, the rates cover the runs of the real-injection mixture of the release (O3 onward).
@@ -59,6 +61,9 @@ BBH rates of each catalog (GWTC-5.0 injections, R ∝ (1+z)^2.9, at z = 0.2, Gpc
 | GWTC-4 (O4a) | 84 | 25.2 [21.0, 30.0] |
 | GWTC-5 (O4b) | 104 | 24.8 [21.0, 29.0] |
 | O3a–O4b | 248 | 25.2 [22.7, 27.9] |
+
+With the GWTC-6.0 injections: GWTC-6 (O4c) alone, 67 BBH candidates, 21.6 [17.5, 26.2]; O3a–O4c, 315 candidates, 24.3
+[22.1, 26.6].
 
 The catalogs agree with one another. O4b has no BNS or NSBH candidate below 1 per year: its BNS and
 NSBH rates are upper limits (90%: 113 and 40 Gpc⁻³ yr⁻¹).
@@ -81,10 +86,10 @@ itself by reweighting the LVK injections, and takes the rate posterior in closed
 ### Inputs
 
 - **Candidates:** the GWOSC event lists (`eventapi/jsonfull`) of GWTC-1, GWTC-2.1 and GWTC-3 (confident and
-  marginal), GWTC-4.0 and GWTC-5.0, fetched at each run. Of each candidate only the GPS time, the published FAR and
+  marginal), GWTC-4.0, GWTC-5.0 and GWTC-6.0, fetched at each run. Of each candidate only the GPS time, the published FAR and
   the median source-frame masses are used: no PE samples are read.
 - **Injections:** the cumulative mixture file of the release, from the latest version of its Zenodo record
-  (`gwtc5`: 19500052, `gwtc4`: 16740128): `mixture-real_…cartesian_spins…hdf5`, or with GWTC-1 in `--catalogs`
+  (`gwtc6`: 22286569, `gwtc5`: 19500052, `gwtc4`: 16740128): `mixture-real_…cartesian_spins…hdf5`, or with GWTC-1 in `--catalogs`
   `mixture-semi_o1_o2-real_…`. It is downloaded once into the Zenodo cache and checked against its MD5. The mode
   reads, per injection, the source-frame masses, redshift, Cartesian spins, mixture weight \(w_i\), draw density
   \(p_\text{draw}\) in (m₁, m₂, z, spins), the FAR of each search and, for O1–O2, the semi-analytic network SNR;
@@ -123,6 +128,7 @@ statistics are those of the release.
 
 | Release | Candidates | BNS | NSBH | BBH at z = 0.2 | BBH at z = 0 |
 |---|---|---|---|---|---|
+| `gwtc6` (O3–O4c, 3.33 yr) | 327 | 21 [3, 69] | 26 [10, 53] | 24 [22, 27] | 14 [13, 16] |
 | `gwtc5` (O3–O4b, 2.59 yr) | 259 | 26 [4, 87] | 33 [13, 67] | 25 [23, 28] | 15 [13, 17] |
 | `gwtc4` (O3–O4a, 1.7 yr) | 155 | 43 [6, 143] | 54 [21, 109] | 26 [23, 30] | 15 [13, 18] |
 
@@ -149,6 +155,7 @@ slightly):
 | | `gwtc5` | 33 [13, 67] | the NSBH region of FullPop: 14 [7, 26], of PixelPop: 16 [7, 33] |
 | BBH at z = 0.2, GWTC-3 Power Law + Peak | `gwtc4` | 26 [23, 30] | GWTC-4.0 *Broken Power Law + 2 Peaks*, Power Law Redshift: 29 [22.5, 37.5] |
 | | `gwtc5` | 25 [23, 28] | GWTC-5.0 *Default BBH*: 30 [25, 37] |
+| | `gwtc6` | 24 [22, 27] | GWTC-6.0 *Default BBH* [\[148\]](../references.md#ref-148): 29 [25, 35] (CSV files of its data release) |
 | FullPop-4.0 ([below](#fullpop-40-all-compact-binaries-in-one-model)), its posterior, z = 0: BNS, NSBH, BBH | `gwtc4` | 68 [7, 670], 21 [6, 73], 22 [12.5, 35] | GWTC-4.0 *FullPop-4.0*, the same model: 89 [22, 248], 23 [10, 43], 19 [14, 26] |
 | FullPop-4.0, GWTC-4.0 medians: BNS, NSBH (z = 0), BBH (z = 0.2) | `gwtc5` | 98 [88, 103], 22 [20, 23], 36.5 [33, 39] | GWTC-5.0 *FullPop*, refitted: 59 [15, 155], 14 [7, 26], 36 [27.5, 47] |
 
@@ -229,11 +236,12 @@ gwtc_analysis rates --mass-model fullpop4 --population-posterior h0_fullpop4 --s
 | Rates (Gpc⁻³ yr⁻¹), median [90%] | BNS, z = 0 | NSBH, z = 0 | BBH, z = 0 | BBH, z = 0.2 |
 |---|---|---|---|---|
 | GWTC-4.0 medians, `gwtc5` injections (O3–O4b, 253 events) | 98 [88, 103] | 22 [20, 23] | 19 [17, 20] | 36.5 [33, 39] |
+| GWTC-4.0 medians, `gwtc6` injections (O3–O4c, 320 events) | 94 [86, 98] | 21 [19, 22] | 18 [17, 19] | 35 [32, 37] |
 | 200 draws of the FullPop-4.0 spectral-siren posterior, `gwtc4` injections (O3–O4a, 149 events) | 68 [7, 670] | 21 [6, 73] | 22 [12.5, 35] | 40 [27, 60] |
 | LVK *FullPop-4.0*, GWTC-4.0 (z = 0) | 89 [22, 248] | 23 [10, 43] | 19 [14, 26] | — |
 | LVK *FullPop*, GWTC-5.0 (BNS, NSBH at z = 0; BBH at z = 0.2) | 59 [15, 155] | 14 [7, 26] | — | 36 [27.5, 47] |
 
-*With fixed parameters the intervals are Poisson only, from the 253 events of all classes: the BNS rate is the
+*With fixed parameters the intervals are Poisson only, from the 253 or 320 events of all classes: the BNS rate is the
 BBH-dominated total times the model's BNS fraction (70%), not a measurement of the one BNS. The posterior
 (the [FullPop-4.0 spectral siren](hubble-constant.md#mass-models), H₀ free, 141 events) carries the uncertainty
 of the shape, and the classes then agree with the LVK intervals. The neutron-star spins stop at 0.4, as the O3
@@ -250,7 +258,7 @@ distributions:
 
 ![Observed and selection-corrected primary-mass distributions](../img/modes/rates_mass_distribution.png){ width="640" }
 
-*O3 to O4b, GWTC-5.0 injections. Top: detected candidates per bin of primary mass. Bottom: merger
+*O3 to O4c, GWTC-6.0 injections. Top: detected candidates per bin of primary mass. Bottom: merger
 rate per logarithmic mass interval, the counts divided by the sensitive volume-time of each bin. The
 peaks near 10 and 35 M☉ stand out once the heavy binaries' larger detection volume is removed.*
 
@@ -269,9 +277,9 @@ All options: [CLI reference](../cli-reference.md#rates).
 
 | Option | Default | Meaning |
 |---|---|---|
-| `--sensitivity-release` | `gwtc5` | LVK injections downloaded from Zenodo: `gwtc5` = O3 + O4a + O4b (~900 MB), `gwtc4` = O3 + O4a (~400 MB) |
+| `--sensitivity-release` | `gwtc6` | LVK injections downloaded from Zenodo: `gwtc6` = O3 + O4a + O4b + O4c (~1.2 GB), `gwtc5` = O3 + O4a + O4b (~900 MB), `gwtc4` = O3 + O4a (~400 MB) |
 | `--sensitivity-file` | none | a local LVK search-sensitivity injection file (same format as the release files), read instead of downloading the `--sensitivity-release` file from Zenodo, which is then ignored; with `--catalogs GWTC-1` it must be the mixture that includes the semi-analytic O1+O2 injections |
-| `--catalogs` | the runs of the real-injection mixture (O3 onward) | catalog keys (GWTC-1 … GWTC-5, GWTC-4.1, or ALL): events and injections restricted to their observing runs (see [Selecting catalogs](#selecting-catalogs)) |
+| `--catalogs` | the runs of the real-injection mixture (O3 onward) | catalog keys (GWTC-1 … GWTC-6, GWTC-4.1, or ALL): events and injections restricted to their observing runs (see [Selecting catalogs](#selecting-catalogs)) |
 | `--far-threshold` | 1 per year | events at or below this false-alarm rate (the published values are rounded), injections below it |
 | `--snr-threshold` | 10 | semi-analytic O1+O2 injections above this network SNR (with GWTC-1) |
 | `--ns-max-mass` | 2.5 M☉ | neutron stars below it, black holes above, for the classification and the BNS and NSBH models |
