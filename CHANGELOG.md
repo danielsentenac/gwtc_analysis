@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.11.0 (2026-12-26)
 
 ### New catalog: GWTC-6.0 (O4c)
 
@@ -15,11 +15,6 @@
 - Skymaps: the GWTC-6.0 names carry the sampler (`C00_IMRPhenomXPHM_SpinTaylor_Bilby`); the requested label, `Mixed`
   and the fallback order are found in them. `C00:SEOBNRv5PHM:RIFT` and `:DINGO` select the maps of these samplers.
 - Docs: tables, references 145 to 149, mass-distribution figures with GWTC-6.0.
-
-### Fixes
-
-- `parameters_estimation`: a PE file sent by Zenodo without its size (no Content-Length) stopped the download with
-  "bool() undefined when iterable == total == None".
 
 ### New mode: `echoes`
 
@@ -47,6 +42,13 @@ silent, the cavity, the delay, the searches so far), glossary entries.
 - `catalog_statistics --include-area`, `event_selection` with `--data-repo s3` or `galaxy`: no Zenodo lookup (the
   whole skymap tarball) for an event known to have no sky map in the release (GW170817, not in the GWTC-2.1
   skymaps); the log names it.
+- `README.md` and docs home page: the block of the covered catalogs no longer names a version.
+- Docs: the GWTC-6.0 announcement on the home page; the Galaxy tool on the installation page (*From Galaxy*).
+
+### Fixes
+
+- `parameters_estimation`: a PE file sent by Zenodo without its size (no Content-Length) stopped the download with
+  "bool() undefined when iterable == total == None".
 
 ## 0.10.0 (2026-11-17)
 

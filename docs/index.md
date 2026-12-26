@@ -15,8 +15,7 @@ from GWTC-1 (2015) to GWTC-6.0 (the O4c observing run, 2025).
     default of [`rates`](modes/rates.md) and [`primordial_black_holes`](modes/primordial-black-holes.md):
     `--sensitivity-release gwtc5` gives the earlier results.
 
-    The released version 0.10.0 does not have it yet: until the next release, install the package
-    [from source](installation.md#from-source).
+    It needs version 0.11.0 or later ([installation](installation.md)).
 
 <!-- CATALOG_COVERAGE_BEGIN -->
 > **Catalogs covered**: GWTC-1, GWTC-2.1, GWTC-3, GWTC-4.0, GWTC-5.0, GWTC-6.0, and the update GWTC-4.1 (of GWTC-4.0), observing runs O1 to O4c. **Latest catalog: GWTC-6.0 (O4c)**. Registry checked against GWOSC and Zenodo on 2026-12-26; catalogs published later need a newer version of the package (`gwtc_analysis check_catalogs` tells whether GWOSC has published one).

@@ -5,8 +5,8 @@
 
 > **GWTC-6.0 is out, and supported (December 2026).** The LVK has released the catalog of the O4c run
 > ([paper](https://arxiv.org/abs/2612.23563), [data](https://zenodo.org/records/24406113)): 101 candidates, 68 of them
-> with parameter estimates and sky maps. Use it with `--catalogs GWTC-6`. The released version 0.10.0 does not have it
-> yet: until the next release, install from source (`pip install -e .` in a clone of this repository).
+> with parameter estimates and sky maps. Use it with `--catalogs GWTC-6`. It needs version 0.11.0
+> or later.
 
 ## Overview
 
