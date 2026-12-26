@@ -50,11 +50,10 @@ def _fill_coverage(txt: str) -> str:
     """The block naming the catalogs of this version, generated from the catalog registry."""
     if CATALOGS_START not in txt:
         return txt
-    from gwtc_analysis import __version__
     from gwtc_analysis import catalog_registry as reg
     before, rest = txt.split(CATALOGS_START, 1)
     after = rest.split(CATALOGS_END, 1)[1]
-    return (before + CATALOGS_START + "\n> " + reg.coverage_text(__version__, markdown=True) + "\n"
+    return (before + CATALOGS_START + "\n> " + reg.coverage_text(markdown=True) + "\n"
             + CATALOGS_END + after)
 
 

@@ -3,6 +3,11 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23077807.svg)](https://doi.org/10.5281/zenodo.23077807)
 [![conda-forge](https://img.shields.io/conda/vn/conda-forge/gwtc_analysis.svg)](https://anaconda.org/conda-forge/gwtc_analysis)
 
+> **GWTC-6.0 is out, and supported (December 2026).** The LVK has released the catalog of the O4c run
+> ([paper](https://arxiv.org/abs/2612.23563), [data](https://zenodo.org/records/24406113)): 101 candidates, 68 of them
+> with parameter estimates and sky maps. Use it with `--catalogs GWTC-6`. The released version 0.10.0 does not have it
+> yet: until the next release, install from source (`pip install -e .` in a clone of this repository).
+
 ## Overview
 
 **GWTC Analysis** is a command-line analysis suite for exploring publicly released
@@ -33,7 +38,7 @@ or from supported alternative repositories (Zenodo / S3 / Galaxy collections).
 📖 **Documentation:** https://danielsentenac.github.io/gwtc_analysis/ (user guide, methods of the rates and Hubble-constant modes, references).
 
 <!-- CATALOG_COVERAGE_BEGIN -->
-> **Catalogs in version 0.10.0**: GWTC-1, GWTC-2.1, GWTC-3, GWTC-4.0, GWTC-5.0, GWTC-6.0, and the update GWTC-4.1 (of GWTC-4.0), observing runs O1 to O4c. **Latest catalog: GWTC-6.0 (O4c)**. Registry checked against GWOSC and Zenodo on 2026-12-26; catalogs published later need a newer version of the package (`gwtc_analysis check_catalogs` tells whether GWOSC has published one).
+> **Catalogs covered**: GWTC-1, GWTC-2.1, GWTC-3, GWTC-4.0, GWTC-5.0, GWTC-6.0, and the update GWTC-4.1 (of GWTC-4.0), observing runs O1 to O4c. **Latest catalog: GWTC-6.0 (O4c)**. Registry checked against GWOSC and Zenodo on 2026-12-26; catalogs published later need a newer version of the package (`gwtc_analysis check_catalogs` tells whether GWOSC has published one).
 <!-- CATALOG_COVERAGE_END -->
 
 ---

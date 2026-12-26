@@ -4,8 +4,22 @@
 **Gravitational-Wave Transient Catalogs** (GWTC) of the **LIGO–Virgo–KAGRA** (LVK) collaboration,
 from GWTC-1 (2015) to GWTC-6.0 (the O4c observing run, 2025).
 
+!!! info "GWTC-6.0 is out, and supported (December 2026)"
+    The LIGO–Virgo–KAGRA collaboration has released **GWTC-6.0**, the catalog of the O4c observing run
+    ([paper](https://arxiv.org/abs/2612.23563), [event list](https://gwosc.org/GWTC-6.0/),
+    [data](https://zenodo.org/records/24406113)): 101 candidates from 28 January to 18 November 2025, 68 of them
+    with parameter estimates and sky maps.
+
+    In `gwtc_analysis` it is the catalog `GWTC-6`, included in `ALL`, for instance
+    `gwtc_analysis catalog_statistics --catalogs GWTC-6`. Its search-sensitivity injections (`gwtc6`) are now the
+    default of [`rates`](modes/rates.md) and [`primordial_black_holes`](modes/primordial-black-holes.md):
+    `--sensitivity-release gwtc5` gives the earlier results.
+
+    The released version 0.10.0 does not have it yet: until the next release, install the package
+    [from source](installation.md#from-source).
+
 <!-- CATALOG_COVERAGE_BEGIN -->
-> **Catalogs in version 0.10.0**: GWTC-1, GWTC-2.1, GWTC-3, GWTC-4.0, GWTC-5.0, GWTC-6.0, and the update GWTC-4.1 (of GWTC-4.0), observing runs O1 to O4c. **Latest catalog: GWTC-6.0 (O4c)**. Registry checked against GWOSC and Zenodo on 2026-12-26; catalogs published later need a newer version of the package (`gwtc_analysis check_catalogs` tells whether GWOSC has published one).
+> **Catalogs covered**: GWTC-1, GWTC-2.1, GWTC-3, GWTC-4.0, GWTC-5.0, GWTC-6.0, and the update GWTC-4.1 (of GWTC-4.0), observing runs O1 to O4c. **Latest catalog: GWTC-6.0 (O4c)**. Registry checked against GWOSC and Zenodo on 2026-12-26; catalogs published later need a newer version of the package (`gwtc_analysis check_catalogs` tells whether GWOSC has published one).
 <!-- CATALOG_COVERAGE_END -->
 
 It reads the catalogs directly from their public releases (GWOSC, Zenodo, an S3 mirror or Galaxy

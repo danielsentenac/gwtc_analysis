@@ -59,9 +59,8 @@ def test_readme_and_docs_name_the_catalogs_of_this_version():
     """The coverage blocks of the README and the docs home page match the registry and the package version
     (regenerate them with `python gwtc_analysis/gen_readme_cli_tables.py`)."""
     from pathlib import Path
-    from gwtc_analysis import __version__
     root = Path(__file__).resolve().parents[1]
-    expected = reg.coverage_text(__version__, markdown=True)
+    expected = reg.coverage_text(markdown=True)
     for f in ("README.md", "docs/index.md"):
         assert expected in (root / f).read_text(encoding="utf-8"), f
     assert reg.catalog_name("GWTC-4") == "GWTC-4.0" and reg.latest_catalog().key == "GWTC-6"
