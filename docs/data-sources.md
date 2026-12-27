@@ -146,6 +146,20 @@ Two safeguards keep it so:
   one. Reweighting the `nocosmo` samples of GW151226 by this prior over D_L² gives the distance quantiles of
   its `cosmo` file (5, 50 and 95%: 263, 461 and 621 Mpc against 264, 460 and 622).
 
+### GWTC-6.0 on the mirrors
+
+State on 27 December 2026:
+
+| Files | Zenodo | `s3` | `galaxy` |
+|---|---|---|---|
+| GWTC-5.0: PE files and skymaps | yes | yes | yes |
+| GWTC-6.0: PE files and skymaps | yes | not yet | yes |
+| `gwtc5` injections | yes | yes | yes |
+| `gwtc6` injections | yes | not yet | yes |
+
+Until the bucket holds them, `--data-repo s3` still works with GWTC-6.0: the missing files are downloaded from
+Zenodo, at its speed.
+
 ## S3 mirror of the public files
 
 The other public files the modes download are mirrored in the same bucket (and in the Galaxy history, as

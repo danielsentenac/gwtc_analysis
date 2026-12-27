@@ -58,6 +58,11 @@ command-line option it sets (for instance `--catalogs`), so this documentation a
 Tool** submits the job, and its outputs (reports, tables, plots) arrive in the Galaxy history, in the right
 panel, where they can be viewed, downloaded or passed to other Galaxy tools.
 
+!!! note "Version of the Galaxy tool"
+    On 27 December 2026 the tool on usegalaxy.eu is version 0.10.0: it has the catalogs up to GWTC-5.0, not GWTC-6.0.
+    The update to 0.11.0 is [under review](https://github.com/galaxyproject/tools-iuc/pull/9327). Until it is
+    installed, use the conda-forge or PyPI package or the Docker image for GWTC-6.0.
+
 ![The gwtc_analysis tool form on usegalaxy.eu](img/galaxy_tool.png)
 
 ## From source

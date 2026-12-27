@@ -92,7 +92,8 @@ All the keys are confident catalogs: every event of their GWOSC lists has p_astr
 re-analysed O1–O2 events of GWTC-2.1 carry no p_astro value). Event counts of the GWOSC lists in
 September 2026; the Zenodo version read is resolved at run time (see below).
 
-`GWTC-6` resolves to the GWOSC `GWTC-6.0` endpoint and to the Zenodo records below.
+`GWTC-4`, `GWTC-5` and `GWTC-6` resolve to the GWOSC `GWTC-4.0`, `GWTC-5.0` and `GWTC-6.0` endpoints, and to the
+Zenodo records below.
 
 All the catalogs, runs and injection releases are described in `gwtc_analysis/catalog_registry.py`.
 `gwtc_analysis check_catalogs` compares it with what GWOSC and Zenodo publish, and drafts the registry
@@ -155,9 +156,9 @@ The `gwtc_analysis` command is installed with the package (conda-forge, PyPI or 
 
 The GWTC catalogs (Parameter Estimation and Skymaps) can be directly downloaded from different supports:
 
-- The Zenodo portal (official catalogs PE/skymaps tarballs): GWTC-2.1 (https://zenodo.org/records/6513631), GWTC-3 (https://zenodo.org/records/22685054), GWTC-4.0 (https://zenodo.org/records/17602505) and GWTC-5.0, which is split across two records: https://zenodo.org/records/20348005 (part 1, plus the archived skymaps tarball) and https://zenodo.org/records/20348006 (part 2). These records are only the starting point: the Zenodo version used is resolved at run time (see [Zenodo release versions](#zenodo-release-versions)).
-- A s3 Minio bucket called gwtc on  https://minio-dev.odahub.fr
-- Galaxy collections under the name GWTC at https://usegalaxy.org. With `--data-repo galaxy`, parameter-estimation files are first looked up in locally staged Galaxy collections (`./galaxy_inputs/<CATALOG>-PE`) and, if none is found, downloaded over HTTP from the public usegalaxy.org **"GWTC" published history** (anonymous, no API key — works while the history stays published).
+- The Zenodo portal (official catalogs PE/skymaps tarballs): GWTC-2.1 (https://zenodo.org/records/6513631), GWTC-3 (https://zenodo.org/records/22685054), GWTC-4.0 (https://zenodo.org/records/17602505), GWTC-4.1 (https://zenodo.org/records/20275769), GWTC-5.0, which is split across two records: https://zenodo.org/records/20348005 (part 1, plus the archived skymaps tarball) and https://zenodo.org/records/20348006 (part 2), and GWTC-6.0 (https://zenodo.org/records/24406113). These records are only the starting point: the Zenodo version used is resolved at run time (see [Zenodo release versions](#zenodo-release-versions)).
+- A s3 Minio bucket called gwtc on  https://minio-dev.odahub.fr. It does not hold GWTC-6.0 yet (27 December 2026): with `--data-repo s3`, the GWTC-6.0 files come from Zenodo
+- Galaxy collections under the name GWTC at https://usegalaxy.org, GWTC-5.0 and GWTC-6.0 included. With `--data-repo galaxy`, parameter-estimation files are first looked up in locally staged Galaxy collections (`./galaxy_inputs/<CATALOG>-PE`) and, if none is found, downloaded over HTTP from the public usegalaxy.org **"GWTC" published history** (anonymous, no API key — works while the history stays published).
 
 ### Zenodo release versions
 
